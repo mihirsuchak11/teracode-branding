@@ -5,7 +5,7 @@ import type { BlogPost } from "@/lib/types";
  */
 export const blogHero = {
   title: "Blog",
-  body: "Notes on BYOK review, keep-rate, and the $29-per-repo meter — when there is something true to write.",
+  body: "Notes on BYOK review, keep-rate, and Team pricing — when there is something true to write.",
 };
 
 export const posts: BlogPost[] = [
@@ -14,7 +14,7 @@ export const posts: BlogPost[] = [
     title: "Why we don't resell you tokens",
     date: "Coming soon",
     excerpt:
-      "The platform charge is connected repositories. Inference is your provider. Mixing those into one “AI review” invoice is how the bill becomes unexplainable.",
+      "Team is priced per seat. Your AI provider bills you separately for what your reviews use.",
   },
   {
     slug: "keep-rate-scoring-agents-on-what-humans-kept",

@@ -1,3 +1,4 @@
+import { aiUsage, teamDescription, teamRate } from "@/content/pricing";
 import type { FaqItem } from "@/lib/types";
 
 /**
@@ -7,10 +8,7 @@ import type { FaqItem } from "@/lib/types";
  * reviewer, mapped against CodeRabbit, Greptile and Conductor without copying
  * claims we cannot make (IDE/CLI, SOC 2, one-click fix, “learns from 👍”).
  *
- * Every fact here has to match `content/pricing.ts`, `content/integrations.ts`
- * and `content/faq.ts`: GitHub App or GitLab token, Anthropic or OpenRouter,
- * first repository free forever then $29 per repository per month, inference
- * billed to you. No Bitbucket, no hosted inference, no private beta.
+ * Keep the pricing and FAQ copy in sync with the rest of the site.
  */
 
 export const reviewHowItWorks = {
@@ -70,8 +68,8 @@ export const reviewAudience = {
       body: "Agents write faster than any review rotation. This is the board that lets that speed reach main.",
     },
     {
-      title: "No seat tax",
-      body: "One meter: the first repository in an organization is free forever, then $29 per connected repository per month. There is no per-developer licence.",
+      title: "Team pricing",
+      body: `${teamDescription} ${aiUsage}`,
     },
     {
       title: "Security as a reviewer, not a linter",
@@ -91,7 +89,7 @@ export const reviewTrust = {
     },
     {
       title: "No hosted inference",
-      body: "There is no trial model behind the curtain. Without a key there is no review — only a labelled fixture of what a comment looks like.",
+      body: "Without a key there is no review — only a labelled fixture of what a comment looks like.",
     },
     {
       title: "Scoped to the diff",
@@ -107,12 +105,12 @@ export const reviewTrust = {
 export const reviewCompare = {
   eyebrow: "Why not the usual reviewer",
   titleMuted: "Most AI reviewers",
-  title: "bill per seat and resell you tokens.",
+  title: "resell you tokens.",
   ours: "TeraCodeAI",
   theirs: "Typical AI reviewer",
   rows: [
     { feature: "Who pays for inference", theirs: "They resell you tokens", ours: "Your provider, at their price" },
-    { feature: "Platform fee", theirs: "Per seat, per month", ours: "$0 first repo, then $29 each" },
+    { feature: "Platform fee", theirs: "Per seat, per month", ours: teamRate },
     { feature: "Who reviews", theirs: "One generalist", ours: "A board of agents you name" },
     { feature: "What lands on the PR", theirs: "A comment storm", ours: "One review, one check per agent" },
     { feature: "How findings are ordered", theirs: "By line number", ours: "By what it would break" },
@@ -136,13 +134,13 @@ export const reviewIntegrations = {
 };
 
 export const reviewFaqBlurb =
-  "Start free connects your first repository. It stays free, forever.";
+  "Sign in to connect your GitHub repository and start with Review.";
 
 export const reviewFaq: FaqItem[] = [
   {
     question: "How do I get multi-agent review on my repositories?",
     answer:
-      "Start free opens the TeraCodeAI dashboard login. After GitHub OAuth you land on the connect-repository screen. The first repository in an organization is free, forever.",
+      "Choose Start with Review to sign in. Create a workspace if you’re new, then connect your GitHub repository.",
   },
   {
     question: "What does a review actually look like?",
@@ -157,7 +155,7 @@ export const reviewFaq: FaqItem[] = [
   {
     question: "How is this different from CodeRabbit or Greptile?",
     answer:
-      "Those tools are capable generalist reviewers, usually billed per seat, and they resell you inference. This is a board of agents you name and instruct, running on your own key with no markup and no per-seat licence. We do not claim an IDE, a CLI, or a SOC 2 report we do not have.",
+      "Those tools are capable generalist reviewers, usually billed per seat, and they resell you inference. This is a board of agents you name and instruct, running on your own key with no markup. We do not claim an IDE, a CLI, or a SOC 2 report we do not have.",
   },
   {
     question: "Where does Conductor fit?",
@@ -167,7 +165,7 @@ export const reviewFaq: FaqItem[] = [
   {
     question: "What is BYOK, and what do I pay?",
     answer:
-      "Bring your own key. You add an Anthropic or OpenRouter key and TeraCodeAI calls that provider. Tokens are billed to you by the provider. The platform charge is separate and is one meter: $29 or ₹2,999 per extra connected repository per month.",
+      `Bring your own AI key. ${aiUsage} ${teamDescription}`,
   },
   {
     question: "Which forges and models do you support?",

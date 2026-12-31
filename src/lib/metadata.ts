@@ -8,7 +8,7 @@ import type { Metadata } from "next";
  * an override so preview deploys can point at themselves.
  */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://teracode.ai";
-export const SITE_NAME = "TeraCodeAI";
+export const SITE_NAME = "TeraCode";
 
 /**
  * The share card: a designed asset, not a generated one.
@@ -26,7 +26,7 @@ const OG_IMAGE = {
   url: "/teracode-og-1200x630.png",
   width: 1200,
   height: 630,
-  alt: "TeraCode — Ship fast. Ship secure. Every change. An AI reviewer on every pull request, catching bugs and leaks before they merge.",
+  alt: "TeraCode. Proof, before you merge. A sample review shows one charge before a change and two charges with it.",
   type: "image/png",
 } as const;
 
@@ -62,7 +62,7 @@ export function buildMetadata({
       "code review automation",
       "AI agent platform",
       "developer tools",
-      "TeraCodeAI",
+      "TeraCode",
     ],
     alternates: { canonical: path },
     /* Phone-number autolinking mangles version strings and pricing in the copy. */

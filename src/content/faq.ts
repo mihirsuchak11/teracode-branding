@@ -1,3 +1,4 @@
+import { aiUsage, billingMessage, teamDescription } from "@/content/pricing";
 import type { FaqItem } from "@/lib/types";
 
 export const faq: FaqItem[] = [
@@ -9,22 +10,17 @@ export const faq: FaqItem[] = [
   {
     question: "How do I start?",
     answer:
-      "Start free opens the TeraCodeAI dashboard login and, after GitHub OAuth, the connect-repository screen. The first repository in an organization is free forever. If you are already signed in, the app keeps that destination instead of showing the button again.",
+      "Choose Start with Review to sign in to the app. Create a workspace if you’re new, then connect your GitHub repository.",
   },
   {
     question: "What is BYOK, and what does it mean for my bill?",
     answer:
-      "Bring your own key. You add an Anthropic or OpenRouter key; TeraCodeAI calls that provider from the host. Tokens are billed to you by the provider. We do not resell inference. The platform charge is separate: $29 or ₹2,999 per extra connected repository per month.",
+      `Bring your own AI key. ${aiUsage}`,
   },
   {
     question: "How is TeraCodeAI priced?",
     answer:
-      "The product is an army of review agents. $29 or ₹2,999 per extra connected repository per month; the first repository is free forever. There is no per-seat licence. Inference is your provider invoice. Students with a university email and public open-source projects run one agent, free. Pay in USD or INR on Razorpay hosted checkout after you sign in — the card is never typed on this site. We remain the GST seller.",
-  },
-  {
-    question: "I am a student or I maintain an open-source project. What do I get?",
-    answer:
-      "One review agent, on the free repository. Apply from the dashboard billing page. A .edu / .ac.in / .ac.uk email is granted immediately. A public GitHub repository is checked against the forge. The rest of the army unlocks when you subscribe.",
+      `${teamDescription} ${billingMessage}`,
   },
   {
     question: "Which forges and models do you support?",
@@ -39,6 +35,6 @@ export const faq: FaqItem[] = [
   {
     question: "Does TeraCodeAI merge or deploy for me?",
     answer:
-      "No. Each agent posts a status check and you require the names you care about in branch protection. Migrate opens pull requests your team merges; Oncall posts to the incident channel. Nothing auto-merges, nothing auto-deploys, and there is no seat licence.",
+      "No. Each agent posts a status check and you require the names you care about in branch protection. Migrate opens pull requests your team merges; Oncall posts to the incident channel. Nothing auto-merges, nothing auto-deploys.",
   },
 ];

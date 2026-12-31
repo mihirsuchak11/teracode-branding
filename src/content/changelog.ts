@@ -1,3 +1,4 @@
+import { billingMessage, teamDescription } from "@/content/pricing";
 import type { ChangelogEntry } from "@/lib/types";
 
 export interface ChangelogRelease extends Omit<ChangelogEntry, "items"> {
@@ -27,13 +28,13 @@ export const releases: ChangelogRelease[] = [
       },
       {
         label: "NEW",
-        text: "Three plans. Student and public OSS: one agent, free. Team: $29 or ₹2,999 per extra connected repository per month, first repo free. Enterprise: bulk / invoice. Extra repos are paid on Razorpay hosted checkout after you sign in.",
+        text: `${teamDescription} ${billingMessage}`,
       },
       {
-        text: "The lineup: Migrate, Oncall, Studio, Runtime, Evals and Signals are coming soon on the same dashboard, the same keys and the same meter.",
+        text: "The lineup: Migrate, Oncall, Studio, Runtime, Evals and Signals are coming soon on the same dashboard with the same keys.",
       },
       {
-        text: "Start from this site at the dashboard login, destination /projects/new. Contact: contact@teracode.ai.",
+        text: "Sign in to the app to start with Review. Contact: contact@teracode.ai.",
       },
     ],
   },

@@ -1,3 +1,4 @@
+import { aiUsage, billingOpen, monthlySeatUsd, teamDescription } from "@/content/pricing";
 import { SITE_NAME, SITE_URL } from "@/lib/metadata";
 import type { FaqItem, FeaturePage } from "@/lib/types";
 
@@ -17,7 +18,7 @@ export const siteGraph = {
     {
       "@type": "Organization",
       "@id": ORG_ID,
-      name: "TeraCodeAI",
+      name: "TeraCode",
       url: SITE_URL,
       logo: `${SITE_URL}/apple-icon`,
       brand: { "@type": "Brand", name: SITE_NAME },
@@ -41,11 +42,11 @@ export const siteGraph = {
 };
 
 /** FAQPage, built from the same source the visible accordion renders. */
-export function faqJsonLd(items: FaqItem[]) {
+export function faqJsonLd(items: FaqItem[], path = "/") {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${SITE_URL}/#faq`,
+    "@id": `${SITE_URL}${path}#faq`,
     isPartOf: { "@id": SITE_ID },
     mainEntity: items.map((item) => ({
       "@type": "Question",
@@ -59,7 +60,7 @@ export function faqJsonLd(items: FaqItem[]) {
  * A product page: the software itself plus a breadcrumb. `released` is false
  * for products that are not yet available, which carry no offer.
  */
-export function productJsonLd(feature: FeaturePage, released: boolean) {
+export function productJsonLd(feature: Pick<FeaturePage, "slug" | "name" | "category" | "heroBody">, released: boolean) {
   const url = `${SITE_URL}/products/${feature.slug}`;
   return {
     "@context": "https://schema.org",
@@ -67,7 +68,7 @@ export function productJsonLd(feature: FeaturePage, released: boolean) {
       {
         "@type": "SoftwareApplication",
         "@id": `${url}#software`,
-        name: "TeraCodeAI",
+        name: "TeraCode",
         alternateName: feature.name,
         url,
         applicationCategory: "DeveloperApplication",
@@ -75,15 +76,14 @@ export function productJsonLd(feature: FeaturePage, released: boolean) {
         operatingSystem: "Web",
         description: feature.heroBody,
         publisher: { "@id": ORG_ID },
-        ...(released
+        ...(released && billingOpen
           ? {
               offers: {
                 "@type": "Offer",
-                price: "20",
+                price: monthlySeatUsd,
                 priceCurrency: "USD",
                 availability: "https://schema.org/InStock",
-                description:
-                  "$29 or ₹2,999 per extra connected repository per month. The first repository in an organization is free forever. Inference is billed by your own provider. Checkout is Razorpay hosted (USD or INR).",
+                description: `${teamDescription} ${aiUsage}`,
               },
             }
           : {}),

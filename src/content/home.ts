@@ -1,18 +1,19 @@
+import { seatPrice, teamRate } from "@/content/pricing";
 import type { Stat } from "@/lib/types";
-import { APP_START, MAIL_CONTACT } from "@/lib/app";
+import { APP_LOGIN, MAIL_CONTACT } from "@/lib/app";
 import { applications, productHref } from "@/content/products";
 
 export { MAIL_CONTACT };
 
 export const hero = {
   announcement: {
-    badge: "Live",
-    text: "An army of agents on every pull request. First repo free, then $29 / ₹2,999 per extra repo. Students and OSS: one agent free.",
-    href: "/products/review",
+    badge: "Team",
+    text: `TeraCode Review · ${teamRate}`,
+    href: "/pricing",
   },
   title: "An army of agents on every pull request.",
-  body: "Legal, Compliance, Security, Team Lead, Senior Engineer — they read the same diff at once, each in its own voice, each with its own check. Review is live today. You bring the key; we take no cut of inference. Students and open-source projects run one agent, free.",
-  primary: { label: "Start free", href: APP_START },
+  body: "Legal, Compliance, Security, Team Lead, Senior Engineer — they read the same diff at once, each in its own voice, each with its own check. Review is live today. You bring the key; we take no cut of inference.",
+  primary: { label: "Start with Review", href: APP_LOGIN },
   secondary: { label: "See the products", href: "/#products" },
   mock: {
     prompt: "What should I review?",
@@ -25,7 +26,7 @@ export const steps = [
   {
     n: "1.",
     title: "Connect",
-    body: "Install the GitHub App or connect a GitLab project. The first repository in an org is free forever.",
+    body: "Install the GitHub App and connect your repository.",
   },
   {
     n: "2.",
@@ -51,7 +52,7 @@ export const productsSection = {
   id: "products",
   eyebrow: "Products",
   title: "Seven products. One platform.",
-  body: "Three applications we run for you, and the four platform pieces they are built on. Same dashboard, same keys, same meter.",
+  body: "Three applications we run for you, and the four platform pieces they are built on. Same dashboard, same keys.",
 };
 
 /** What the pinned scroller says under each application. */
@@ -126,7 +127,7 @@ export const stack = {
   tiles: Array.from({ length: 11 }, (_, i) => `/logos/tile-${String(i).padStart(2, "0")}.svg`),
   totals: [
     { value: "2", label: "forges: GitHub and GitLab" },
-    { value: "1", label: "meter: connected repositories" },
+    { value: "1", label: "Team plan for Review" },
   ],
 };
 
@@ -191,7 +192,7 @@ export const askChat = {
 export const migrateComposer = "Move every call site off the deprecated client";
 
 export const testimonial = {
-  stat: { value: "7", label: "products on one platform — the first connected repository free on every one of them" },
+  stat: { value: "7", label: "products on one platform" },
   quote:
     "“Help teams ship fast and secure. Connect a repository to Review and you are already on the platform: Studio, Runtime and Evals are the same account, the same keys and the same agents.”",
   name: "The company, in one line",
@@ -200,12 +201,12 @@ export const testimonial = {
 };
 
 export const statsSection: { titleMuted: string; title: string; stats: Stat[] } = {
-  titleMuted: "One platform. One meter. Your keys.",
+  titleMuted: "One platform. Your keys.",
   title: "TeraCodeAI is the layer between the agent and the model bill.",
   stats: [
     { value: "8", label: "Review agents in the army — Legal, Security, Team Lead…" },
-    { value: "1", label: "Free agent for students and public open-source projects" },
+    { value: "1", label: "Team plan for TeraCode Review" },
     { value: "$0", label: "Markup on your tokens" },
-    { value: "$29 / ₹2,999", label: "Per extra connected repository / month — first one free" },
+    { value: seatPrice, label: "Team per seat per month" },
   ],
 };

@@ -1,0 +1,35 @@
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding-bottom: 112px;
+}
+.facts > div { border-top: 1px solid var(--line); padding-top: 24px; }
+.facts h2 { font-size: 23px; letter-spacing: -.035em; line-height: 1.24; }
+.facts p { margin-top: 12px; }
+
+.legal {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 680px);
+  justify-content: space-between;
+  gap: 64px;
+  padding-bottom: 112px;
+}
+.legal aside { position: sticky; top: 120px; align-self: start; }
+.legal h1 { font-size: clamp(34px, 3.4vw, 44px); }
+.legal aside > p { margin-top: 16px; font-size: 15px; }
+.legal nav { margin-top: 32px; font-size: 15px; color: var(--muted); }
+.legal nav a { display: block; padding-block: 5px; }
+.legal nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.legal article { display: grid; gap: 40px; }
+.legal article section { scroll-margin-top: 110px; }
+.legal h2 { font-size: 25px; letter-spacing: -.035em; line-height: 1.24; }
+.legal article p { margin-top: 14px; font-size: 17px; line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 680px; padding-bottom: 72px; }
+  .legal { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-bottom: 72px; }
+  .legal aside { position: static; }
+  .legal nav { display: none; }
+  .legal article p { font-size: 16px; }
+}

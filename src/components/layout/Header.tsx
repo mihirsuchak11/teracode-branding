@@ -157,7 +157,7 @@ export function Header() {
               Support
             </p>
             {nav.resources.support.map((item) => (
-              <DropdownLink key={item.href} {...item} onNavigate={close} />
+              <DropdownLink key={item.label} {...item} onNavigate={close} />
             ))}
             <p className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-fg-faint">
               Company

@@ -1,5 +1,5 @@
 import type { NavDropdownItem } from "@/lib/types";
-import { APP_LOGIN, APP_START, MAIL_CONTACT } from "@/lib/app";
+import { APP_LOGIN, MAIL_CONTACT } from "@/lib/app";
 import {
   applications,
   platform,
@@ -23,9 +23,9 @@ export const nav = {
   resources: {
     support: [
       {
-        label: "Start free",
-        description: "Sign in and put the army on the first repository.",
-        href: APP_START,
+        label: "Start with Review",
+        description: "Sign in and connect your GitHub repository.",
+        href: APP_LOGIN,
       },
       {
         label: "Sign in",
@@ -45,7 +45,7 @@ export const nav = {
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about-us" },
   ],
-  cta: { label: "Start free", href: APP_START },
+  cta: { label: "Sign in", href: APP_LOGIN },
 };
 
 export const footer = {
@@ -73,7 +73,7 @@ export const footer = {
     {
       title: "Connect",
       links: [
-        { label: "Start free", href: APP_START },
+        { label: "Start with Review", href: APP_LOGIN },
         { label: "Sign in", href: APP_LOGIN },
         { label: "Contact", href: MAIL_CONTACT },
         { label: "X", href: "https://x.com/TeraCodeAI" },
@@ -93,9 +93,9 @@ export const footer = {
 };
 
 export const ctaBand = {
-  title: "Put the army on one repository. It stays free.",
-  titleLine1: "Put the army on one repository.",
-  titleLine2: "It stays free.",
-  primary: { label: "Start free", href: APP_START },
+  title: "Review your next pull request.",
+  titleLine1: "Review your next",
+  titleLine2: "pull request.",
+  primary: { label: "Start with Review", href: APP_LOGIN },
   secondary: { label: "See pricing", href: "/pricing" },
 };

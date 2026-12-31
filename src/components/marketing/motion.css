@@ -1,0 +1,24 @@
+/* Movement on the marketing pages. Everything here is off for people who ask for less motion. */
+:root { --ease-settle: cubic-bezier(.22, 1, .36, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-rise="wait"] { opacity: 0; translate: 0 28px; }
+  [data-rise="in"] { transition: opacity .7s var(--ease-settle) var(--rise-delay), translate .8s var(--ease-settle) var(--rise-delay); }
+
+  /* Paintings drift a little as they pass, tied to the scroll itself */
+  @supports (animation-timeline: view()) {
+    [data-painting] > img:first-child { animation: drift linear both; animation-timeline: view(); }
+  }
+  /* Content that swaps in place */
+  [data-swap] { animation: swap .45s var(--ease-settle); }
+
+  ::view-transition-old(.page-change) { animation: page-out .16s ease-in both; }
+  ::view-transition-new(.page-change) { animation: page-in .42s var(--ease-settle) .1s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: 0 14px; } }
+@keyframes drift { from { transform: scale(1.12) translateY(-3%); } to { transform: scale(1.12) translateY(3%); } }
+@keyframes swap { from { opacity: 0; translate: 0 10px; } }

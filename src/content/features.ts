@@ -1,5 +1,6 @@
+import { seatPrice } from "@/content/pricing";
 import type { FeaturePage } from "@/lib/types";
-import { APP_START } from "@/lib/app";
+import { APP_LOGIN } from "@/lib/app";
 import { MAIL_CONTACT } from "@/lib/app";
 
 /** A small decorative mock card rendered beside a benefit section. */
@@ -53,7 +54,7 @@ export const featureHero: Record<
   signals: { layout: "centered", ctas: true },
 };
 
-export const featureCta = { label: "Start free", href: APP_START };
+export const featureCta = { label: "Start with Review", href: APP_LOGIN };
 
 /**
  * CTAs for a coming-soon product: you cannot buy it yet, so the pricing
@@ -94,7 +95,7 @@ export const features: FeaturePage[] = [
     ],
     stats: [
       { value: "$0", label: "Markup on your token spend" },
-      { value: "0", label: "Per-seat licences" },
+      { value: seatPrice, label: "Team per seat per month" },
       { value: "100%", label: "BYOK — your own API keys" },
       { value: "1", label: "Review on the pull request" },
     ],
@@ -265,8 +266,8 @@ export const featureExtras: Record<string, FeatureExtras> = {
         },
       ],
     },
-    statsTitleMuted: "Every AI reviewer charges per seat.",
-    statsTitle: "TeraCode runs on your keys, at cost.",
+    statsTitleMuted: "Team is priced per seat.",
+    statsTitle: "You pay your AI provider directly.",
   },
 };
 

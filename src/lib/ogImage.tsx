@@ -1,10 +1,11 @@
+import { teamRate } from "@/content/pricing";
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";
-export const OG_ALT = "TeraCodeAI — BYOK multi-agent PR review";
+export const OG_ALT = "TeraCode — BYOK multi-agent PR review";
 
 /* The symbol is used rather than the horizontal lockup: the lockup sets its
    wordmark as live SVG <text>, which needs a font at raster time. The mark is
@@ -41,7 +42,7 @@ export function ogImage() {
             height={54}
             alt=""
           />
-          <div style={{ fontSize: 40, color: "#fafaf9", letterSpacing: -1 }}>TeraCodeAI</div>
+          <div style={{ fontSize: 40, color: "#fafaf9", letterSpacing: -1 }}>TeraCode</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -54,7 +55,7 @@ export function ogImage() {
         </div>
 
         <div style={{ display: "flex", gap: 40, fontSize: 24, color: "#79716b" }}>
-          <div style={{ display: "flex", color: "#10ec90" }}>$29 / extra repo</div>
+          <div style={{ display: "flex", color: "#10ec90" }}>Team · {teamRate}</div>
           <div style={{ display: "flex" }}>BYOK</div>
           <div style={{ display: "flex" }}>GitHub App + dashboard</div>
         </div>

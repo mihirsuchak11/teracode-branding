@@ -1,3 +1,4 @@
+import { billingMessage, teamDescription } from "@/content/pricing";
 export interface LegalSection {
   heading: string;
   body: string[];
@@ -13,40 +14,40 @@ export interface LegalDoc {
 export const privacyPolicy: LegalDoc = {
   title: "Privacy Policy",
   updatedLabel: "Last updated:",
-  updated: "Aug 22, 2026",
+  updated: "Dec 31, 2026",
   sections: [
     {
       heading: "Overview",
       body: [
-        "This Privacy Policy explains how TeraCodeAI collects, uses, and protects information when you use the TeraCodeAI service — a bring-your-own-key multi-agent pull request review product (GitHub App and dashboard). By using the Service, you agree to the practices described here.",
+        "This Privacy Policy explains how TeraCode collects, uses, and protects information when you use the TeraCode service — a bring-your-own-key multi-agent pull request review product (GitHub App and dashboard). By using the Service, you agree to the practices described here.",
       ],
     },
     {
       heading: "Information We Collect",
       body: [
         "Account information. When you sign in with GitHub we receive the identity GitHub shares for that OAuth flow — typically your GitHub user id, login, and email. We use that to create a session and to know which installations and repositories you may see.",
-        "Repository content. To review a pull request we receive the forge webhook, then — unless the project turns checkout off — shallow-clone the pull request head into an ephemeral sandbox so agents can read files, search, and list directories. We also receive the diff, metadata (title, author, SHAs), review comments, and check-run results. Nothing from the repository is executed in the sandbox: no install, no build, no tests.",
-        "Credentials you supply. Model provider API keys (Anthropic or OpenRouter) are stored encrypted at rest and used only to call that provider from the host process. The key does not enter the sandbox. GitLab project access tokens, if you connect a GitLab project, are stored the same way and used to read the project and post the review.",
-        "Review artifacts. We store review runs, agent findings, comments posted, check outcomes, and what became of each finding (resolved, deleted, or left open) so the dashboard can show a journal and a keep-rate.",
+        "Repository content. To review a pull request, we receive its events from GitHub and copy the code of the pull request, and of the branch it will merge into, into temporary sandboxes. There we install the project’s packages, start the app, and run its tests and other commands, so that we can compare the two versions. We also receive the diff, the title, author and commits, the comments, and the results of GitHub checks.",
+        "Credentials you supply. Model provider API keys (such as Anthropic, OpenAI, Google or OpenRouter) are stored encrypted at rest and used only to call that provider from the host process. The key does not enter the sandbox. If you save test values or a test account for a project, we store them encrypted and give them to the sandbox while your code runs. Do not save production secrets there.",
+        "Review artifacts. We store review runs, agent findings, comments posted, check outcomes, and what became of each finding (resolved, deleted, or left open) so the dashboard can show a journal and a keep-rate. We also store what the commands printed, and screenshots and recordings of the browser steps when a review makes them.",
         "Usage information. We record that a review ran, which agents ran, token counts or cost the provider reported, and similar operational events. We collect ordinary device information such as browser type and IP address on the dashboard.",
       ],
     },
     {
       heading: "How We Use Information",
       body: [
-        "We use this information to run the reviewers you configured, post findings and status checks on the pull request, show the dashboard, enforce the repository meter, respond to support requests, send account notifications you asked for, and monitor for security and abuse. We do not build a knowledge graph of third-party business data sources, and we do not use your repositories to train a public model.",
+        "We use this information to run the reviewers you configured, post findings and status checks on the pull request, show the dashboard, manage workspace billing, respond to support requests, send account notifications you asked for, and monitor for security and abuse. We do not build a knowledge graph of third-party business data sources, and we do not use your repositories to train a public model.",
       ],
     },
     {
       heading: "Data Sharing",
       body: [
-        "We do not sell your data. Prompts and code excerpts needed for a review are sent to the model provider whose key you supplied, and are subject to that provider's terms. We may share information with infrastructure providers who host the dashboard, database, and sandboxes, under confidentiality obligations, or when required by law. GitHub or GitLab receive the comments and checks the Service posts because that is the product.",
+        "We do not sell your data. Prompts and code excerpts needed for a review are sent to the model provider whose key you supplied, and are subject to that provider's terms. We may share information with infrastructure providers who host the dashboard, database, and sandboxes, under confidentiality obligations, or when required by law. GitHub receives the comments and checks the Service posts because that is the product.",
       ],
     },
     {
       heading: "Sandboxes and keys",
       body: [
-        "Repo-aware review boots a sandbox, clones the pull request head, and gives agents read-only file tools. Egress from the sandbox is allow-listed to the forge. The model is called from the host, not the sandbox, so your provider key never enters the VM. A sandbox that fails to start degrades that review to the diff only; it does not fail the review silently.",
+        "A review starts one or more temporary virtual machines, hosted by Vercel. Your repository’s code runs there, including the code in the pull request. A sandbox that runs your code can reach only a fixed list of public sites, such as package registries and GitHub. Some of those sites accept uploads, so the list limits where code can connect but cannot guarantee that no code leaves the sandbox. Your model provider key stays outside the sandbox: our own service adds it to each request to the model. We remove the sandboxes when the review ends, and any saved copy of one expires within a day. If your app cannot be started, the review says what it could not check.",
       ],
     },
     {
@@ -58,7 +59,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "Data Retention",
       body: [
-        "We retain account, project, and review history for as long as the organization uses the Service. Disconnecting a repository is intended to stop new reviews; billing history is kept so an invoice can still be explained. Upon account cancellation, data is deleted from our systems within 30 days, except where retention is required by law.",
+        "We retain account, project, and review history for as long as the organization uses the Service. Disconnecting a repository is intended to stop new reviews; billing history is kept so an invoice can still be explained. If you cancel, write to contact@teracode.ai to have your data deleted. We delete it within 30 days of your request, except where the law requires us to keep it.",
       ],
     },
     {
@@ -76,7 +77,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "Children's Privacy",
       body: [
-        "TeraCodeAI is not directed to individuals under the age of 16. We do not knowingly collect personal information from children.",
+        "TeraCode is not directed to individuals under the age of 16. We do not knowingly collect personal information from children.",
       ],
     },
     {
@@ -101,18 +102,18 @@ export const privacyPolicy: LegalDoc = {
 export const termsOfService: LegalDoc = {
   title: "Terms and Conditions",
   updatedLabel: "Last updated:",
-  updated: "Aug 22, 2026",
+  updated: "Dec 31, 2026",
   sections: [
     {
       heading: "Acceptance of Terms",
       body: [
-        "By accessing or using TeraCodeAI (“the Service”), you agree to be bound by these Terms and Conditions. If you do not agree, please do not use the Service.",
+        "By accessing or using TeraCode (“the Service”), you agree to be bound by these Terms and Conditions. If you do not agree, please do not use the Service.",
       ],
     },
     {
       heading: "Description of Service",
       body: [
-        "TeraCodeAI is a bring-your-own-key multi-agent pull request review service. A GitHub App (and, where you connect one, a GitLab project webhook) receives pull requests; several review agents you configure run on the diff — and, by default, on a shallow clone of the pull request head in a sandbox — then post findings and one status check each. Inference is performed by the model provider whose API key you supply. Features and availability may change; we will not describe a different product on this site than the one the dashboard runs.",
+        "TeraCode is a bring-your-own-key multi-agent pull request review service. A GitHub App receives pull requests. When a pull request is reviewed, the Service copies its code into a temporary sandbox, installs and starts your project there, and runs its tests and other commands. It then posts what it found and a status check on the pull request. Inference is performed by the model provider whose API key you supply. Features and availability may change; we will not describe a different product on this site than the one the dashboard runs.",
       ],
     },
     {
@@ -130,14 +131,14 @@ export const termsOfService: LegalDoc = {
     {
       heading: "Code, clones, keys, and sandboxes",
       body: [
-        "You retain ownership of your code and of any data you connect. By installing the GitHub App, connecting a repository, or supplying an API key, you grant us permission to access, clone, and process that material solely to provide the Service — including shallow-cloning a pull request into a sandbox with read-only file tools, sending prompts and excerpts to your chosen model provider, and posting comments and checks on the pull request.",
-        "You are responsible for ensuring you hold the rights to connect any repository, and for complying with the terms of GitHub, GitLab, and the model provider whose key you supply. Repository code is not executed in the sandbox. Your provider key is not placed in the sandbox.",
+        "You retain ownership of your code and of any data you connect. By installing the GitHub App, connecting a repository, or supplying an API key, you grant us permission to access, clone, and process that material solely to provide the Service — including copying a pull request into a sandbox, installing its packages and running its code there, sending prompts and excerpts to your chosen model provider, and posting comments and checks on the pull request.",
+        "You are responsible for ensuring you hold the rights to connect any repository, and for complying with the terms of GitHub and the model provider whose key you supply. Repository code, including the code in a pull request, is executed in the sandbox. Do not connect a repository whose code must not be run. Your provider key is not placed in the sandbox.",
       ],
     },
     {
       heading: "Subscription and Billing",
       body: [
-        "The Service is metered at $29 (USD) or ₹2,999 (INR) per extra connected repository per month. The first repository in an organization is free, forever. There is no per-seat licence and no second meter for queries or data sources. Model usage is billed to you by your own provider under your agreement with them; we add no margin to it. Paid quantity is billed in advance through Razorpay hosted checkout; TeraCodeAI remains the seller (including GST, where applicable). Disconnecting a repository drops quantity at the next boundary; we do not promise a pro-rata refund. We may change pricing with reasonable advance notice.",
+        `${teamDescription} ${billingMessage} Model usage is billed to you by your own provider under your agreement with them. We may change pricing with reasonable advance notice.`,
       ],
     },
     {
@@ -149,7 +150,7 @@ export const termsOfService: LegalDoc = {
     {
       heading: "Termination",
       body: [
-        "We may suspend or terminate your access if you violate these Terms. You may disconnect repositories and cancel a paid subscription at any time. Upon cancellation, review history remains available for a limited period before deletion, except billing records we must keep.",
+        "We may suspend or terminate your access if you violate these Terms. You may disconnect repositories and cancel a paid subscription at any time. If you cancel, write to contact@teracode.ai to have your data deleted. We delete it within 30 days of your request, except where the law requires us to keep it.",
       ],
     },
     {
@@ -161,7 +162,7 @@ export const termsOfService: LegalDoc = {
     {
       heading: "Limitation of Liability",
       body: [
-        "To the maximum extent permitted by law, TeraCodeAI shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.",
+        "To the maximum extent permitted by law, TeraCode shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.",
       ],
     },
     {

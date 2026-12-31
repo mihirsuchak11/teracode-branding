@@ -1,10 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* The BYOK and merge-check pages were folded into the product catalog. */
   async redirects() {
+    // These pages describe products we don’t offer now. The redirects are temporary, so a rewritten page can return.
+    const retired = ["/blog", "/careers", "/changelog", "/integrations", "/sandbox"].flatMap(path => [path, `${path}/:slug`])
+      .concat(["agents", "migrate", "oncall", "studio", "runtime", "evals", "signals"].map(name => `/products/${name}`));
     return [
-      { source: "/products/agents", destination: "/products/runtime", permanent: true },
+      ...retired.map(source => ({ source, destination: "/", permanent: false })),
+      { source: "/sample-review", destination: "/products/review#sample-review", permanent: true },
+      { source: "/products/review/sample-review", destination: "/products/review#sample-review", permanent: true },
+      { source: "/getting-started", destination: "/products/review#getting-started", permanent: true },
+      { source: "/products/review/getting-started", destination: "/products/review#getting-started", permanent: true },
       { source: "/products/checks", destination: "/products/review", permanent: true },
     ];
   },
