@@ -27,3 +27,9 @@ The comparison rows, their sources and the date they were read are in `src/conte
 The Products menu and footer use `src/content/marketing-products.ts`. Review opens one page at `/products/review`. Its sample and setup guide are sections with stable IDs `#sample-review` and `#getting-started`. Both sets of old URLs redirect to these anchors. Design, Build and Watch are coming soon. New pages need an entry in `src/app/sitemap.ts`. Pages about retired products redirect to the homepage in `next.config.ts`.
 
 The checkout is a local illustration of an already completed review. Selecting a revision resets the replay to its final result. To check it, replay checkout, simulate a timeout and retry payment. The original PR should produce two charges, the fixed revision one, and the main branch one throughout. The guide copies only its example PR description.
+
+## Sandbox pilot
+
+The homepage, Products menu and footer link to `/products/sandbox`. Old `/sandbox` links redirect there. Access requests open an email draft. The dashboard link opens the Sandbox area of the app. The CSV example is fictional. No code runs on the marketing site.
+
+Check the pilot limits and REST endpoints against `FIRECRACKER.md` and `API.md` in `teracode-sandbox` when the controller changes. Keep Sandbox separate from Review pricing in both copy and structured data.

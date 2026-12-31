@@ -1,4 +1,5 @@
 export const reviewPath = "/products/review";
+export const sandboxPath = "/products/sandbox";
 
 export const productNames = ["Design", "Build", "Review", "Watch"] as const;
 export const upcomingProducts = ["Design", "Build", "Watch"] as const;

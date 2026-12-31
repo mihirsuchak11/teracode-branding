@@ -4,7 +4,7 @@ import { ArrowDown, Heart, MousePointer2, FileCode2, Activity } from "lucide-rea
 import { Badge } from "@/components/ui/badge-clean";
 import { Card } from "@/components/ui/card-clean";
 import { comparison, sources } from "@/content/proof";
-import { productNames, products, reviewPath, upcomingProducts } from "@/content/marketing-products";
+import { productNames, products, reviewPath, sandboxPath, upcomingProducts } from "@/content/marketing-products";
 import { aiUsage, billingMessage, freeStart, teamRate } from "@/content/pricing";
 import { MAIL_CONTACT } from "@/lib/app";
 import { Painting, Start, productIcons } from "./artwork";
@@ -15,6 +15,7 @@ import { HeroRun } from "./hero-run";
 import { ReviewComment } from "./review-comment";
 import { ReviewSteps } from "./review-steps";
 import home from "./homepage.module.css";
+import guide from "./guide.module.css";
 import s from "./suite.module.css";
 import p from "./home.module.css";
 
@@ -97,7 +98,7 @@ const questions = [
   ["Will it block my team from merging?", "Unless you change it, its GitHub check fails only for a serious problem it proved. Your admin can make that stricter, or let nothing fail it. GitHub stops a merge only if your branch rules require the check."],
   ["What if it can’t run my app?", "It tells you what is missing and how to try again. A check that couldn’t run never counts as a pass."],
   ["What does it cost?", `${teamRate}. ${aiUsage} ${billingMessage}`],
-  ["Which TeraCode products can I use today?", "Review is available now for GitHub pull requests. Design, Build and Watch are coming soon."],
+  ["Which TeraCode products can I use today?", "Review is available now for GitHub pull requests. Sandbox is in a private pilot for developers building AI agents. Design, Build and Watch are coming soon."],
 ];
 
 export function Homepage() {
@@ -175,8 +176,11 @@ export function Homepage() {
       <div className={home.band}>
         <section id="products" className={`${home.section} ${s.suite}`}>
           <div className={p.head}>
-            <h2>Review comes first. <span>A software factory follows.</span></h2>
-            <p>We’re building one place to design, build, check and watch software. Review is ready today. The rest is on its way.</p>
+            <h2>A sandbox for AI agents. <span>Now in private pilot.</span></h2>
+            <p>Building your own agent? Give it a Linux workspace to run code, try two approaches on the same files and compare the results.</p>
+            <div className={guide.actions}>
+              <GuideLink href={sandboxPath} secondary>Explore TeraCode Sandbox</GuideLink>
+            </div>
           </div>
           <div className={p.next} data-rise-each>
             {upcomingProducts.map(name => {

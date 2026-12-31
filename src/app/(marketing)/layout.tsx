@@ -3,7 +3,7 @@ import { Brand } from "@/components/marketing/artwork";
 import { Header } from "@/components/marketing/interactive";
 import { PageTransition } from "@/components/marketing/page-transition";
 import { RiseOnScroll } from "@/components/marketing/motion";
-import { reviewPath, upcomingProducts } from "@/content/marketing-products";
+import { reviewPath, sandboxPath, upcomingProducts } from "@/content/marketing-products";
 import { APP_LOGIN, MAIL_CONTACT } from "@/lib/app";
 import s from "@/components/marketing/homepage.module.css";
 
@@ -25,6 +25,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           <nav aria-label="Products">
             <h3>Products</h3>
             <Link href={reviewPath}>Review</Link>
+            <Link href={sandboxPath}>Sandbox</Link>
             <div className={s.soonGroup}>
               <span>Coming soon</span>
               {upcomingProducts.map(name => <span key={name}>{name}</span>)}

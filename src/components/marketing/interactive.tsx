@@ -2,23 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { reviewPath, upcomingProducts } from "@/content/marketing-products";
+import { reviewPath, sandboxPath, upcomingProducts } from "@/content/marketing-products";
 import { Badge } from "@/components/ui/badge-clean";
 import Image from "next/image";
-import { APP_LOGIN } from "@/lib/app";
+import { APP_LOGIN, APP_SANDBOX, MAIL_SANDBOX } from "@/lib/app";
 import { Button } from "@/components/ui/button-clean";
 import { SegmentedControl } from "@/components/ui/segmented-control-clean";
 
 import { useRef, useState } from "react";
 import {
   ChevronDown, Menu, X, Check, ArrowRight,
-  GitPullRequest, Folder, MessageCircle, ChartColumn,
+  GitPullRequest, Terminal, Folder, MessageCircle, ChartColumn,
 } from "lucide-react";
 import { Brand, Painting, Start, productIcons } from "./artwork";
 import s from "./homepage.module.css";
 
 export function Header() {
-  const isReview = usePathname() === reviewPath;
+  const path = usePathname();
+  const isSandbox = path === sandboxPath;
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const product = useRef<HTMLDetailsElement>(null);
@@ -52,6 +53,10 @@ export function Header() {
                   <GitPullRequest size={18} aria-hidden />Review
                   <ArrowRight size={16} aria-hidden />
                 </Link>
+                <Link className={s.productRow} href={sandboxPath}>
+                  <Terminal size={18} aria-hidden />Sandbox
+                  <ArrowRight size={16} aria-hidden />
+                </Link>
                 <ul className={s.upcoming}>
                   {upcomingProducts.map(name => {
                     const Icon = productIcons[name];
@@ -65,7 +70,13 @@ export function Header() {
                 </ul>
               </div>
             </details>
-            {isReview ? (
+            {isSandbox ? (
+              <>
+                <Link href={`${sandboxPath}#workflow`}>How it works</Link>
+                <Link href={`${sandboxPath}#api`}>REST API</Link>
+                <Link href={`${sandboxPath}#faq`}>FAQ</Link>
+              </>
+            ) : path === reviewPath ? (
               <>
                 <Link href={`${reviewPath}#workflow`}>How it works</Link>
                 <Link href={`${reviewPath}#integrations`}>Integrations</Link>
@@ -81,7 +92,13 @@ export function Header() {
               </>
             )}
           </div>
-          <div className={s.actions}><a href={APP_LOGIN}>Sign in</a><Start>Try Review</Start></div>
+          <div className={s.actions}>
+            {isSandbox ? (
+              <><a href={APP_SANDBOX}>Open Sandbox</a><Start href={MAIL_SANDBOX}>Request access</Start></>
+            ) : (
+              <><a href={APP_LOGIN}>Sign in</a><Start>Try Review</Start></>
+            )}
+          </div>
         </nav>
       </div>
     </header>
