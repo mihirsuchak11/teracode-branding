@@ -1,6 +1,6 @@
 # TeraCode marketing V2
 
-The homepage leads with Review and one fictional payment. Design, Build and Watch are coming soon. Product names and descriptions are in `src/content/marketing-products.ts`. The share image for every page is `public/teracode-og-1200x630.png`. Update it when the headline changes.
+The homepage leads with Sandbox and a fictional Python run. Review remains available at `/products/review`. Design, Build and Watch are coming soon. Product names and descriptions are in `src/content/marketing-products.ts`. The homepage and Sandbox share `public/teracode-sandbox-1200x630.png`. Review and the rest of the site use `public/teracode-og-1200x630.png`. Update the relevant share image when its headline changes.
 
 The Review page and `/pricing` share `TeamPricing` and the same layout. Their source for price and billing status is `src/content/pricing.ts`. The default build shows Review with billing closed. Only a build with `NEXT_PUBLIC_BILLING_OPEN=true` offers Team through the app and mentions the free pull requests, on every page that talks about cost.
 

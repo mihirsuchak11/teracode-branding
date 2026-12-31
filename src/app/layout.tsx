@@ -1,4 +1,3 @@
-import { teamDescription } from "@/content/pricing";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
@@ -28,9 +27,8 @@ const cabinet = localFont({
 });
 
 export const metadata: Metadata = buildMetadata({
-  title: "TeraCode — Ship fast and secure with AI agents on every change",
-  description:
-    `TeraCode is the platform to build and ship AI agents, and the agents we run on it for you. Review reads every pull request today on your own model keys; Studio, Runtime and Evals are the platform underneath. ${teamDescription}`,
+  title: "TeraCode · Sandbox and Review",
+  description: "Run code for AI agents with TeraCode Sandbox or check GitHub pull requests with TeraCode Review.",
 });
 
 /* Paints the browser chrome (mobile address bar, PWA splash) in the page

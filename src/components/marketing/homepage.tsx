@@ -1,19 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, Heart, MousePointer2, FileCode2, Activity } from "lucide-react";
+import { Terminal, Heart, MousePointer2, FileCode2, Activity } from "lucide-react";
 import { Badge } from "@/components/ui/badge-clean";
 import { Card } from "@/components/ui/card-clean";
-import { comparison, sources } from "@/content/proof";
 import { productNames, products, reviewPath, sandboxPath, upcomingProducts } from "@/content/marketing-products";
-import { aiUsage, billingMessage, freeStart, teamRate } from "@/content/pricing";
-import { MAIL_CONTACT } from "@/lib/app";
-import { Painting, Start, productIcons } from "./artwork";
-import { Questions } from "./questions";
-import { CompareTable } from "./compare-table";
+import { Painting, productIcons } from "./artwork";
+import { SandboxAccess, SandboxApi, SandboxFaq } from "./sandbox";
 import { GuideLink } from "./guide-link";
-import { HeroRun } from "./hero-run";
-import { ReviewComment } from "./review-comment";
-import { ReviewSteps } from "./review-steps";
 import home from "./homepage.module.css";
 import guide from "./guide.module.css";
 import s from "./suite.module.css";
@@ -32,7 +24,7 @@ export function ProductMap() {
         {productNames.map(name => {
           const Icon = productIcons[name];
           return (
-            <a key={name} href={`/#${name.toLowerCase()}`}>
+            <a key={name} href={name === "Review" ? reviewPath : `/#${name.toLowerCase()}`}>
               <Icon aria-hidden />{name}
             </a>
           );
@@ -85,139 +77,75 @@ function WatchSketch() {
 
 const illustrations = { Design: DesignSketch, Build: BuildSketch, Watch: WatchSketch };
 
-const facts = [
-  ["2", "versions, side by side", "The code before your change and the code with it, so you know what your change did."],
-  ["2×", "for every result", "What we report on your change came out the same twice, each time on a clean copy."],
-  ["1", "second opinion", "Another AI reads the proof before it counts. If it disagrees, a person decides."],
-  ["0", "guesses that block you", "Unless your admin asks for more, only a proven problem fails the check. The rest is a question or listed as not checked."],
-];
-
-const questions = [
-  ["How is TeraCode different from other AI reviewers?", "It compares. TeraCode runs the code before your change and the code with it, then repeats the result on a clean copy before it reports a problem. You see the output from both."],
-  ["How long does a review take?", "In our own tests, two to three minutes for small pull requests and about 10 to 20 minutes for large ones. That’s slower than a tool that only reads, because TeraCode sets up your app and runs it."],
-  ["Will it block my team from merging?", "Unless you change it, its GitHub check fails only for a serious problem it proved. Your admin can make that stricter, or let nothing fail it. GitHub stops a merge only if your branch rules require the check."],
-  ["What if it can’t run my app?", "It tells you what is missing and how to try again. A check that couldn’t run never counts as a pass."],
-  ["What does it cost?", `${teamRate}. ${aiUsage} ${billingMessage}`],
-  ["Which TeraCode products can I use today?", "Review is available now for GitHub pull requests. Sandbox is in a private pilot for developers building AI agents. Design, Build and Watch are coming soon."],
-];
-
 export function Homepage() {
   return (
     <>
       <div className={s.suite}>
         <section className={s.hero}>
           <div className={`${s.intro} ${p.intro}`}>
-            <Badge size="md">AI code review for GitHub</Badge>
-            <h1>Proof, <span>before you merge.</span></h1>
-            <p>TeraCode Review runs your pull request next to the version before it, and shows you exactly what your change broke.</p>
-            <div className={s.actions}>
-              <Start>Try Review</Start>
-              <Link href="/#how" className={`ui-buttonc ${home.cta}`} data-size="lg" data-variant="secondary">
-                See how it works <ArrowDown size={16} aria-hidden />
-              </Link>
-            </div>
-            <p className={p.terms}>{freeStart} You bring your own AI key.</p>
+            <Badge size="md">TeraCode Sandbox · Private pilot</Badge>
+            <h1>A sandbox for <span>AI agents.</span></h1>
+            <p>Give your agent a Linux workspace. It can write files, run Python and compare two fixes on copies of the same data.</p>
+            <SandboxAccess />
+            <p className={p.terms}>Bash, Python and SQLite included. No external network access.</p>
           </div>
-          <div className={p.art}><Painting art="field" priority><HeroRun /></Painting></div>
+          <div className={p.art}>
+            <Painting art="field" priority>
+              <Card className={p.run} role="group" aria-label="Example sandbox run">
+                <div className={p.runTop}><span><Terminal aria-hidden />Example · clean.py</span><Badge>Python</Badge></div>
+                <dl>
+                  <div><dt>Input</dt><dd>100 rows</dd></div>
+                  <div><dt>Duplicates found</dt><dd>3 rows</dd></div>
+                  <div><dt>Saved to clean.csv</dt><dd>97 rows</dd></div>
+                  <div><dt>Exit code</dt><dd><Badge size="md">0</Badge></dd></div>
+                </dl>
+              </Card>
+            </Painting>
+          </div>
         </section>
       </div>
 
-      <section className={home.section}>
-        <div className={p.head}>
-          <h2>Most reviewers give you an opinion. <span>TeraCode gives you a result.</span></h2>
-        </div>
-        <dl className={p.facts} data-rise-each>
-          {facts.map(([figure, name, text]) => (
-            <div key={name}><dt>{figure}</dt><dd><strong>{name}</strong>{text}</dd></div>
-          ))}
-        </dl>
-      </section>
-
-      <div className={home.band}>
-        <section className={home.section}><ReviewComment /></section>
-      </div>
-
-      <section id="how" className={home.section}>
-        <div className={p.head}>
-          <h2>How a finding <span>earns its place.</span></h2>
-          <p>Follow one pull request that retries a payment. It’s a made-up example, reviewed the way every pull request is.</p>
-        </div>
-        <ReviewSteps />
-      </section>
-
-      <div className={home.band}>
-        <section id="compare" className={home.section}>
-          <div className={p.head}>
-            <h2>Others check your change. <span>We compare it with before.</span></h2>
-          </div>
-          <CompareTable rows={comparison} from={sources} brief />
-          <div className={p.more}><GuideLink href="/compare" secondary>See the full comparison</GuideLink></div>
-        </section>
-      </div>
-
-      <section id="start" className={home.section}>
-        <div className={p.start}>
+      <section id="workflow" className={home.section}>
+        <div id="how" className={p.start}>
           <div>
-            <h2>Your first review, <span>in three steps.</span></h2>
-            <p className={p.price}>Team costs {teamRate}. {aiUsage} {billingMessage}</p>
-            <div className={s.actions}>
-              <Start>Try Review</Start>
-              <GuideLink href="/pricing" secondary>See pricing</GuideLink>
-            </div>
+            <h2>Try a different approach. <span>Keep the original files.</span></h2>
+            <p className={p.price}>Suppose your agent needs to clean up a CSV. How can it check whether a new script accidentally drops valid rows?</p>
+            <GuideLink href={`${sandboxPath}#workflow`} secondary>See a comparison</GuideLink>
           </div>
           <ol>
-            <li><h3>Connect GitHub</h3><p>Choose the repositories TeraCode may read.</p></li>
-            <li><h3>Add your AI key</h3><p>Reviews run on your own provider account, so you see what they cost.</p></li>
-            <li><h3>Open a pull request</h3><p>TeraCode starts by itself and answers on the pull request.</p></li>
+            <li><h3>Run a script</h3><p>Write a sample file and a script to a Firecracker microVM. Read the output, errors and exit code after each command.</p></li>
+            <li><h3>Stop, resume or fork</h3><p>Stop the workspace to keep its files on the host. Resume to continue with those files or fork a copy to try a different cleanup rule.</p></li>
+            <li><h3>Compare the results</h3><p>Run both scripts on separate copies of your starting files. Have each one print the rows it removed so your agent can spot a mistake.</p></li>
           </ol>
         </div>
       </section>
 
-      <div className={home.band}>
-        <section id="products" className={`${home.section} ${s.suite}`}>
-          <div className={p.head}>
-            <h2>A sandbox for AI agents. <span>Now in private pilot.</span></h2>
-            <p>Building your own agent? Give it a Linux workspace to run code, try two approaches on the same files and compare the results.</p>
-            <div className={guide.actions}>
-              <GuideLink href={sandboxPath} secondary>Explore TeraCode Sandbox</GuideLink>
-            </div>
+      <SandboxApi />
+      <section id="products" className={`${home.section} ${s.suite}`}>
+        <div className={p.head}>
+          <h2>Build your own agent <span>or review a pull request.</span></h2>
+          <p>Use Sandbox to run your agent’s code. For GitHub pull requests, TeraCode Review runs the code before and after a change and shows what broke.</p>
+          <div className={guide.actions}>
+            <GuideLink href={sandboxPath}>Explore Sandbox</GuideLink>
+            <GuideLink href={reviewPath} secondary>Explore Review</GuideLink>
           </div>
-          <div className={p.next} data-rise-each>
-            {upcomingProducts.map(name => {
-              const Illustration = illustrations[name];
-              return (
-                <article key={name}>
-                  <Painting art={products[name].art}>
-                    <Card aria-hidden="true" className={s.sketchCard}><Illustration /></Card>
-                  </Painting>
-                  <h3>{name}<Badge size="md">Coming soon</Badge></h3>
-                  <p>{products[name].description}</p>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      </div>
-
-      <section id="faq" className={`${home.section} ${s.faq}`}>
-        <h2>Questions, <span>answered.</span></h2>
-        <Questions items={questions} path="/" />
-      </section>
-      <section id="contact" className={`${home.section} ${s.contact}`}>
-        <div className={s.closing}>
-          <div>
-            <h2>See a finding <span>for yourself.</span></h2>
-            <p>Try a checkout that charges a customer twice. Switch to the fixed version and see the difference. No sign-in required.</p>
-            <div className={s.actions}>
-              <GuideLink href={`${reviewPath}#sample-review`}>Try the sample</GuideLink>
-              <Start secondary href={MAIL_CONTACT}>Contact us</Start>
-            </div>
-          </div>
-          <Painting art="flowers">
-            <Image src="/brand/home/reviews.webp" width={1440} height={960} alt="A sample TeraCode workspace with pull requests awaiting review" unoptimized />
-          </Painting>
+        </div>
+        <div className={p.next} data-rise-each>
+          {upcomingProducts.map(name => {
+            const Illustration = illustrations[name];
+            return (
+              <article key={name} id={name.toLowerCase()}>
+                <Painting art={products[name].art}>
+                  <Card aria-hidden="true" className={s.sketchCard}><Illustration /></Card>
+                </Painting>
+                <h3>{name}<Badge size="md">Coming soon</Badge></h3>
+                <p>{products[name].description}</p>
+              </article>
+            );
+          })}
         </div>
       </section>
+      <SandboxFaq path="/" />
     </>
   );
 }

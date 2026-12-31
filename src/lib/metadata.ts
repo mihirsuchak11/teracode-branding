@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sandboxPath } from "@/content/marketing-products";
 
 /**
  * Canonical origin for this site. Feeds `metadataBase` (canonical + OpenGraph
@@ -22,13 +23,19 @@ export const SITE_NAME = "TeraCode";
  * `/opengraph-image` is extensionless and rendered per request, and some
  * unfurlers (WhatsApp in particular) are happier with a file.
  */
-const OG_IMAGE = {
+const reviewImage = {
   url: "/teracode-og-1200x630.png",
   width: 1200,
   height: 630,
   alt: "TeraCode. Proof, before you merge. A sample review shows one charge before a change and two charges with it.",
   type: "image/png",
 } as const;
+
+const sandboxImage = {
+  ...reviewImage,
+  url: "/teracode-sandbox-1200x630.png",
+  alt: "TeraCode Sandbox. A Python script finds three duplicates in 100 rows and saves 97 rows.",
+};
 
 export function buildMetadata({
   title,
@@ -43,6 +50,8 @@ export function buildMetadata({
   brandSuffix?: boolean;
 }): Metadata {
   const fullTitle = path === "/" || !brandSuffix ? title : `${title} — ${SITE_NAME}`;
+  const isSandbox = path === "/" || path === sandboxPath;
+  const image = isSandbox ? sandboxImage : reviewImage;
   return {
     title: fullTitle,
     description,
@@ -52,7 +61,7 @@ export function buildMetadata({
     creator: SITE_NAME,
     publisher: SITE_NAME,
     category: "technology",
-    keywords: [
+    keywords: isSandbox ? ["TeraCode Sandbox", "AI agents", "code execution", "Linux sandbox", "Firecracker", "REST API"] : [
       "AI code review",
       "pull request review",
       "AI agents",
@@ -91,13 +100,13 @@ export function buildMetadata({
          the image the `opengraph-image` file convention injects there. Carrying
          the image here is what keeps `/pricing`, `/blog/*` and the rest from
          unfurling as a bare card. */
-      images: [OG_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [OG_IMAGE],
+      images: [image],
     },
   };
 }

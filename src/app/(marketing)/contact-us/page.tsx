@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, MAIL_CONTACT } from "@/lib/app";
 import { buildMetadata } from "@/lib/metadata";
 import guide from "@/components/marketing/guide.module.css";
 
-const description = "Questions about TeraCode Review, pricing or your AI key? Write to the team by email.";
+const description = "Questions about the Sandbox pilot or TeraCode Review? Write to the team by email.";
 
 export const metadata = buildMetadata({
   title: "Contact TeraCode",
@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
 });
 
 const topics = [
-  [CircleHelp, "A question about Review or pricing"],
+  [CircleHelp, "A question about Sandbox or Review"],
   [Bug, "Something that doesn’t work"],
   [Lightbulb, "A use case you’d like us to add"],
 ] as const;
@@ -31,7 +31,7 @@ export default function ContactPage() {
         <p>{description}</p>
         <div className={guide.actions}>
           <Start href={MAIL_CONTACT}>Email us</Start>
-          <GuideLink href="/#faq" secondary>Read the FAQ</GuideLink>
+          <GuideLink href="/#faq" secondary>Sandbox FAQ</GuideLink>
         </div>
       </div>
       <Painting art="daisies" priority>

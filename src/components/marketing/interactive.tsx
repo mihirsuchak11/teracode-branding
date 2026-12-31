@@ -19,7 +19,7 @@ import s from "./homepage.module.css";
 
 export function Header() {
   const path = usePathname();
-  const isSandbox = path === sandboxPath;
+  const isSandbox = path === "/" || path === sandboxPath;
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const product = useRef<HTMLDetailsElement>(null);
@@ -49,12 +49,12 @@ export function Header() {
             }}>
               <summary>Products <ChevronDown size={14} aria-hidden /></summary>
               <div className={s.catalog}>
-                <Link className={s.productRow} href={reviewPath}>
-                  <GitPullRequest size={18} aria-hidden />Review
-                  <ArrowRight size={16} aria-hidden />
-                </Link>
                 <Link className={s.productRow} href={sandboxPath}>
                   <Terminal size={18} aria-hidden />Sandbox
+                  <ArrowRight size={16} aria-hidden />
+                </Link>
+                <Link className={s.productRow} href={reviewPath}>
+                  <GitPullRequest size={18} aria-hidden />Review
                   <ArrowRight size={16} aria-hidden />
                 </Link>
                 <ul className={s.upcoming}>
@@ -72,9 +72,9 @@ export function Header() {
             </details>
             {isSandbox ? (
               <>
-                <Link href={`${sandboxPath}#workflow`}>How it works</Link>
-                <Link href={`${sandboxPath}#api`}>REST API</Link>
-                <Link href={`${sandboxPath}#faq`}>FAQ</Link>
+                <Link href={`${path}#workflow`}>How it works</Link>
+                <Link href={`${path}#api`}>REST API</Link>
+                <Link href={`${path}#faq`}>FAQ</Link>
               </>
             ) : path === reviewPath ? (
               <>
@@ -85,7 +85,7 @@ export function Header() {
               </>
             ) : (
               <>
-                <Link href="/#how">How it works</Link>
+                <Link href={`${reviewPath}#workflow`}>How Review works</Link>
                 <Link href="/compare">Compare</Link>
                 <Link href="/pricing">Pricing</Link>
                 <Link href="/security">Security</Link>
