@@ -19,7 +19,7 @@ import s from "./homepage.module.css";
 
 export function Header() {
   const path = usePathname();
-  const isSandbox = path === "/" || path === sandboxPath;
+  const isSandbox = path === sandboxPath;
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const product = useRef<HTMLDetailsElement>(null);
@@ -74,21 +74,22 @@ export function Header() {
               <>
                 <Link href={`${path}#workflow`}>How it works</Link>
                 <Link href={`${path}#api`}>REST API</Link>
+                <Link href={`${path}#pricing`}>Pricing</Link>
                 <Link href={`${path}#faq`}>FAQ</Link>
               </>
             ) : path === reviewPath ? (
               <>
                 <Link href={`${reviewPath}#workflow`}>How it works</Link>
-                <Link href={`${reviewPath}#integrations`}>Integrations</Link>
+                <Link href={`${reviewPath}#compare`}>Compare</Link>
                 <Link href={`${reviewPath}#pricing`}>Pricing</Link>
                 <Link href={`${reviewPath}#faq`}>FAQ</Link>
               </>
             ) : (
               <>
-                <Link href={`${reviewPath}#workflow`}>How Review works</Link>
-                <Link href="/compare">Compare</Link>
-                <Link href="/pricing">Pricing</Link>
+                <Link href={reviewPath}>Review</Link>
+                <Link href={sandboxPath}>Sandbox</Link>
                 <Link href="/security">Security</Link>
+                <Link href="/about-us">About</Link>
               </>
             )}
           </div>

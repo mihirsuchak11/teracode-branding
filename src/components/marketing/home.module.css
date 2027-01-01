@@ -19,6 +19,7 @@
 .run dd > span { grid-area: 1 / 1; }
 .running { color: var(--muted); font-size: 14px; opacity: 0; }
 .verdict { margin-top: 8px; padding: 16px; border-radius: 10px; background: var(--aui-danger-soft); color: var(--aui-danger); }
+.verdict[data-good] { background: var(--aui-success-soft); color: var(--aui-success); }
 .verdict strong { font-weight: 500; }
 .verdict p { margin-top: 4px; color: var(--ink); }
 
@@ -94,6 +95,8 @@ p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; 
 .note a:hover { color: var(--ink); }
 
 /* Comparison */
+.table { margin-top: 64px; }
+.more { margin-top: 28px; }
 .compare { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.4; }
 .compare :is(th, td) { padding: 20px 18px; vertical-align: top; font-weight: 400; border-top: 1px solid var(--line); width: 19%; }
 .compare tbody th { width: 24%; padding-left: 0; font-weight: 500; }
@@ -101,7 +104,6 @@ p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; 
 .compare td { color: var(--muted); }
 .compare :is(th, td):nth-child(2) { background: var(--panel); color: var(--ink); }
 .compare[data-brief] :is(th, td):nth-child(2) { background: var(--paper); }
-.compare[data-brief] ~ .more { margin-top: 28px; }
 .compare tbody td:nth-child(2) { font-weight: 500; }
 .compare thead th:nth-child(2) { border-radius: 14px 14px 0 0; }
 .compare tbody tr:last-child td:nth-child(2) { border-radius: 0 0 14px 14px; }
@@ -192,7 +194,7 @@ p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; 
   .access li { grid-template-columns: 1fr; }
   .onGitHub .comment { --ui-crdc-pad: 20px; }
   /* The comment itself says it, and the full comparison is one tap away. */
-  .onGitHub .notes, .compare[data-brief] tbody tr:nth-child(n + 4) { display: none; }
+  .onGitHub .notes, .compare[data-brief] tbody tr:is(:nth-child(4), :nth-child(6)) { display: none; }
   .steps .stepCard { width: 88%; --ui-crdc-pad: 20px; }
   .stepCard blockquote { font-size: 19px; }
   .steps li p { font-size: 16px; }

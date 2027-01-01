@@ -1,0 +1,99 @@
+.sheet, .bar, .journey { --dot: #e8590c; --dash: #a49d8f; }
+.sheet {
+  width: min(90%, 1040px);
+  padding: 26px clamp(16px, 2.4vw, 32px) 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 6px #ffffff59, 0 10px 30px #14362924;
+}
+.dot { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 4px #fff; }
+
+.map { display: flex; align-items: flex-start; gap: 16px; }
+.end { flex: none; margin-top: 38px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.track { position: relative; flex: 1; min-width: 0; }
+.track ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.track li { position: relative; }
+.map li::before { content: ""; position: absolute; inset: 47px 0 auto; border-top: 2px solid var(--ink); }
+.map li[data-soon]::before { border-top: 2px dashed var(--dash); }
+.map a { position: relative; display: grid; justify-items: center; text-align: center; padding: 0 4px 6px; border-radius: 12px; }
+.map a:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+.verb { height: 36px; font-size: clamp(19px, 1.8vw, 24px); line-height: 30px; font-weight: 500; letter-spacing: -.04em; }
+.node { width: 16px; height: 16px; margin: 4px 0 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--ink); }
+.name { font-size: 15px; font-weight: 500; line-height: 21px; }
+.state { font-size: 13px; line-height: 19px; color: var(--muted); }
+.map [data-soon] .node { background: #fff; border-color: var(--dash); }
+.map [data-soon] :is(.verb, .name) { color: var(--muted); }
+.map .trip { position: absolute; inset: 48px 0 auto; height: 0; pointer-events: none; translate: 100% 0; }
+.map .dot { margin: -8px 0 0 -8px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.key li { display: flex; align-items: center; gap: 8px; }
+.key i { width: 24px; border-top: 2px solid var(--ink); }
+.key [data-kind="soon"] { border-top: 2px dashed var(--dash); }
+.key [data-kind="dot"] { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--dot); }
+
+/* Sits right under the 76px header */
+.bar { position: sticky; top: calc(76px + env(safe-area-inset-top)); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar.bar ~ :is(section, div) { --below-header: 124px; }
+.bar .track { width: var(--width); margin-inline: auto; }
+.bar a { display: flex; align-items: center; justify-content: center; height: 48px; padding-bottom: 14px; font-size: 14px; color: var(--muted); }
+.bar a:hover { color: var(--ink); }
+.bar li::before { content: ""; position: absolute; inset: auto 0 10px; border-top: 2px solid var(--ink); }
+.bar li[data-soon]::before { border-top: 2px dashed var(--dash); }
+.bar li::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); }
+.bar li[data-soon]::after { background: var(--paper); box-shadow: inset 0 0 0 2px var(--dash); }
+.bar .trip { position: absolute; inset: auto 0 11px; height: 0; pointer-events: none; display: none; }
+.bar .dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; box-shadow: 0 0 0 3px var(--paper); }
+@supports (animation-timeline: scroll()) {
+  .bar .trip { display: block; animation: across linear both; animation-timeline: scroll(root); }
+}
+
+/* Two ways a change can travel */
+.journey { display: grid; gap: 16px; width: min(90%, 860px); }
+.road { padding: 22px clamp(18px, 3vw, 32px) 26px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 6px #ffffff59, 0 10px 30px #14362924; }
+.road h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+.road h3 + div { margin-top: 20px; }
+.road .track { height: 54px; }
+.road .track::before { content: ""; position: absolute; inset: 7px 0 auto; border-top: 2px solid var(--ink); }
+.road li { text-align: center; font-size: clamp(12px, 1.3vw, 14px); color: var(--muted); padding-top: 26px; }
+.road li::before { content: ""; position: absolute; left: 50%; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); }
+.road[data-slow] li::before { border-radius: 2px; }
+.road .trip { position: absolute; inset: 0 0 auto; height: 0; translate: 100% 0; pointer-events: none; }
+.road .dot { margin: 0 0 0 -8px; }
+
+@keyframes across { from { translate: 0 0; } to { translate: 100% 0; } }
+@keyframes down { from { translate: 0 0; } to { translate: 0 100%; } }
+@keyframes queue {
+  0% { translate: 0 0; }
+  6%, 22% { translate: 10% 0; }
+  28%, 42% { translate: 30% 0; }
+  47%, 64% { translate: 50% 0; }
+  69%, 86% { translate: 70% 0; }
+  90%, 96% { translate: 90% 0; }
+  100% { translate: 100% 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map .trip { animation: across 3.2s cubic-bezier(.6, .02, .3, 1) .7s both; }
+  .road .trip { animation: across 2.6s cubic-bezier(.5, .05, .3, 1) .5s both; }
+  .road[data-slow] .trip { animation: queue 11s cubic-bezier(.5, .05, .3, 1) .5s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar .trip { display: none; }
+}
+
+@media (max-width: 760px) {
+  .bar { top: calc(72px + env(safe-area-inset-top)); }
+  .map { flex-direction: column; align-items: stretch; gap: 0; }
+  .end { margin: 0; padding-left: 34px; line-height: 24px; }
+  .map ol { grid-template-columns: 1fr; }
+  .map li::before { inset: 0 auto 0 8px; border-top: 0; border-left: 2px solid var(--ink); }
+  .map li[data-soon]::before { border-top: 0; border-left: 2px dashed var(--dash); }
+  .map a { grid-template-columns: 18px 56px 1fr auto; justify-items: start; align-items: center; text-align: left; gap: 0 14px; padding: 0; min-height: 44px; }
+  .verb { height: auto; font-size: 19px; line-height: 1.2; }
+  .node { order: -1; margin: 0 0 0 1px; }
+  .map .trip { inset: 0 auto 0 9px; width: 0; height: auto; translate: 0 100%; }
+  .map .dot { margin: -8px 0 0 -8px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .map .trip { animation-name: down; }
+}

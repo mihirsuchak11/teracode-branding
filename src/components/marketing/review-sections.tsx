@@ -4,8 +4,7 @@ import { pricingQuestions } from "./pricing";
 import { reviewPath } from "@/content/marketing-products";
 import { Questions } from "./questions";
 import {
-  ListChecks, GitMerge, Users, Wallet, Check, Globe, Terminal,
-  Database, LockKeyhole, Smartphone, Clock,
+  ListChecks, GitMerge, Users, Wallet, Check,
 } from "lucide-react";
 import { Start } from "./artwork";
 import { ProductTour } from "./interactive";
@@ -24,18 +23,11 @@ const tools = [
   ["Slack", "Get updates where your team already talks about releases.", ["Connect a channel", "Get personal alerts", "Open the full review"]],
 ] as const;
 
-const checks = [
-  [Globe, "Web apps", "Does the cart keep its items after you sign in?", "Add an item as a guest, sign in and check the cart again."],
-  [LockKeyhole, "Permissions", "Can a viewer still edit a shared file?", "Try saving the same change as a viewer and an editor."],
-  [Database, "APIs", "Does an update actually save the new address?", "Send the update, then fetch the customer in a separate request."],
-  [Smartphone, "Mobile layouts", "Can someone reach checkout on a small screen?", "Open the cart at phone width and tap the checkout button."],
-  [Terminal, "Command-line tools", "Does an invalid file make the command fail?", "Pass in a broken file and check the error message and exit code."],
-  [Clock, "Background jobs", "Will a retry send a second welcome email?", "Run the same job twice and count messages in the test inbox."],
-] as const;
-
 const questions = [
   ["How is this different from reading a diff?", "TeraCode uses the diff to decide what to try. It then runs the code and compares the result with the original branch. You can see the steps and the output behind each finding."],
   ["Do I need to write tests first?", "No. TeraCode can use existing tests and create checks from the pull request. A linked ticket and custom rules are optional."],
+  ["How long does a review take?", "In our own tests, two to three minutes for small pull requests and about 10 to 20 minutes for large ones. TeraCode sets up your app and runs it, so it takes longer than a tool that only reads."],
+  ["Will it block my team from merging?", "Unless you change it, its GitHub check fails only for a serious problem it proved. Your admin can make that stricter, or let nothing fail it. GitHub stops a merge only if your branch rules require the check."],
   ["What if a test can’t run?", "A missing test account or a failed setup can leave a check unfinished. TeraCode shows what’s missing and how to retry. A required check that couldn’t run never counts as a pass."],
   ["Can TeraCode review more than web apps?", "Yes. It can also check APIs, command-line tools, libraries and background jobs. For a nonvisual check, you’ll see the measured result or command output."],
   ["What happens when I push a new commit?", "The previous review stays in the history. A new review checks the updated code, including whether earlier problems still happen."],
@@ -55,8 +47,8 @@ function Heading({ label, title, second }: { label: string; title: string; secon
 export function ReviewWorkspace() {
   return (
     <>
-      <section id="workflow" className={s.section}>
-        <Heading label="How it works" title="One workspace for" second="your team’s reviews." />
+      <section id="app" className={s.section}>
+        <Heading label="In the app" title="One workspace for" second="your team’s reviews." />
         <ProductTour />
       </section>
 
@@ -87,22 +79,6 @@ export function ReviewWorkspace() {
         </div>
       </section>
     </>
-  );
-}
-
-export function ExampleChecks() {
-  return (
-    <section id="checks" className={s.section}>
-      <Heading label="Example checks" title="What would you test" second="before you merge?" />
-      <div className={s.checks}>
-        {checks.map(([Icon, area, question, action]) => (
-          <Card as="article" key={area}>
-            <Badge size="md" icon={<Icon size={14} />}>{area}</Badge>
-            <CardContent><h3>{question}</h3><p>{action}</p></CardContent>
-          </Card>
-        ))}
-      </div>
-    </section>
   );
 }
 

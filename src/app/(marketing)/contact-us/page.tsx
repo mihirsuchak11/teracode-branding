@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge-clean";
 import { Card, CardContent, CardHeader } from "@/components/ui/card-clean";
 import { Painting, Start } from "@/components/marketing/artwork";
 import { GuideLink } from "@/components/marketing/guide-link";
+import { sandboxPath } from "@/content/marketing-products";
 import { CONTACT_EMAIL, MAIL_CONTACT } from "@/lib/app";
 import { buildMetadata } from "@/lib/metadata";
 import guide from "@/components/marketing/guide.module.css";
@@ -31,7 +32,7 @@ export default function ContactPage() {
         <p>{description}</p>
         <div className={guide.actions}>
           <Start href={MAIL_CONTACT}>Email us</Start>
-          <GuideLink href="/#faq" secondary>Sandbox FAQ</GuideLink>
+          <GuideLink href={`${sandboxPath}#faq`} secondary>Sandbox FAQ</GuideLink>
         </div>
       </div>
       <Painting art="daisies" priority>

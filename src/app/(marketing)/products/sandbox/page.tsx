@@ -1,15 +1,14 @@
-import { FileCode2 } from "lucide-react";
 import { Painting } from "@/components/marketing/artwork";
-import { SandboxAccess, SandboxApi, SandboxFaq } from "@/components/marketing/sandbox";
+import { SandboxAccess, SandboxApi, SandboxFaq, SandboxPricing } from "@/components/marketing/sandbox";
+import { SandboxRun } from "@/components/marketing/sandbox-run";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge-clean";
-import { Card, CardHeader } from "@/components/ui/card-clean";
 import { sandboxPath } from "@/content/marketing-products";
 import { productJsonLd } from "@/lib/jsonLd";
 import { buildMetadata } from "@/lib/metadata";
-import guide from "@/components/marketing/guide.module.css";
 import home from "@/components/marketing/homepage.module.css";
 import s from "@/components/marketing/home.module.css";
+import suite from "@/components/marketing/suite.module.css";
 
 const description = "TeraCode Sandbox gives AI agents a Linux workspace to run code, fork files and compare results through a private REST API.";
 
@@ -24,25 +23,18 @@ export default function SandboxPage() {
   return (
     <>
       <JsonLd data={productJsonLd({ slug: "sandbox", name: "TeraCode Sandbox", category: "Code execution", heroBody: description }, false)} />
-      <section className={`${guide.page} ${guide.split}`}>
-        <div className={guide.intro}>
-          <Badge size="md">TeraCode Sandbox · Private pilot</Badge>
-          <h1>Give your AI agent <span>a place to run code.</span></h1>
-          <p>Start a Linux workspace. Let your agent try two versions of a script on the same files and see exactly where the results differ.</p>
-          <SandboxAccess />
-        </div>
-        <Painting art="green" priority>
-          <Card className={guide.walkthrough}>
-            <CardHeader icon={<FileCode2 />} title="Example · orders.csv" titleAs="p" />
-            <dl className={s.glance}>
-              <div><dt>Input</dt><dd>100 orders</dd></div>
-              <div><dt>original.py</dt><dd>99 imported</dd></div>
-              <div><dt>fix.py</dt><dd>100 imported</dd></div>
-              <div><dt>Exit codes</dt><dd>Both 0</dd></div>
-            </dl>
-          </Card>
-        </Painting>
-      </section>
+      <div className={suite.suite}>
+        <section className={suite.hero}>
+          <div className={`${suite.intro} ${s.intro}`}>
+            <Badge size="md">TeraCode Sandbox · Private pilot</Badge>
+            <h1>Give your AI agent <span>a place to run code.</span></h1>
+            <p>Start a Linux workspace. Let your agent try two versions of a script on the same files and see exactly where the results differ.</p>
+            <SandboxAccess />
+            <p className={s.terms}>Bash, Python and SQLite included. No external network access.</p>
+          </div>
+          <div className={s.art}><Painting art="green" priority><SandboxRun /></Painting></div>
+        </section>
+      </div>
 
       <section id="workflow" className={home.section}>
         <div className={s.start}>
@@ -59,6 +51,7 @@ export default function SandboxPage() {
       </section>
 
       <SandboxApi />
+      <SandboxPricing />
       <SandboxFaq path={sandboxPath} />
     </>
   );

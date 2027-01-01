@@ -44,7 +44,7 @@
 .site h1 { font-size: clamp(46px, 4.3vw, 56px); }
 .site h3 { font-size: 19px; font-weight: 500; letter-spacing: -.02em; line-height: 1.35; }
 .site h3 + p { margin-top: 8px; }
-.site section { scroll-margin-top: 76px; }
+.site section { scroll-margin-top: var(--below-header, 76px); }
 
 .bar, .section {
   width: var(--width);
@@ -130,17 +130,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
-.painting .illustration {
-  width: min(76%, 348px);
-  --aui-surface: #fff;
-  --ui-crdc-pad: 1.25em;
-  font-size: clamp(12px, 3.3cqw, 15px);
-  gap: 0;
-}
-.illustration strong { display: block; font-weight: 500; font-size: 1.25em; letter-spacing: -.025em; margin: 1em 0; }
-.illustration dl > div { display: flex; align-items: center; gap: 8px; padding-block: .75em; justify-content: space-between; border-top: 1px solid var(--line); }
-.illustration dl > div:last-child { padding-bottom: 0; }
-.illustration dd { min-width: 0; display: flex; }
 
 .tourBody {
   display: grid;
@@ -174,7 +163,7 @@
 .band, .footer { background: var(--panel); }
 :is(.band, .section[id="integrations"]) .heading { text-align: center; }
 .controls { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.controls article, .integrations article, .checks article {
+.controls article, .integrations article {
   --ui-crdc-pad: 24px;
   font-size: 16px;
   line-height: 1.45;
@@ -191,11 +180,6 @@
 .integrations li { display: flex; align-items: center; gap: 8px; }
 .integrations article > :last-child { margin-top: auto; }
 .integrations .cta { width: 100%; }
-.checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.checks article { --aui-surface: #fff; }
-.checks article > span { align-self: flex-start; margin-bottom: 32px; }
-.checks article:nth-child(3n+2) { transform: translateY(48px); }
-.checks h3 { margin-bottom: 24px; }
 .questions { grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 96px; }
 .questions details { border-radius: 10px; background: var(--panel); interpolate-size: allow-keywords; }
 .questions details::details-content { height: 0; overflow: clip; }
@@ -240,21 +224,18 @@
   .catalog { position: static; box-shadow: none; padding: 6px; width: auto; max-height: none; overflow: visible; margin-bottom: 8px; }
   .actions { justify-content: space-between; margin-top: 14px; }
   .section { padding-block: 72px; }
-  .painting .illustration { width: 88%; --ui-crdc-pad: 1em; }
   .integrations h3 { font-size: 32px; }
   .controls { grid-template-columns: 1fr 1fr; }
   .integrations article { --ui-crdc-pad: 20px; }
   .tourBody { grid-template-columns: 1fr; }
   .tourBody > div:first-child { padding: 20px; }
   .tour .painting { min-height: 0; padding-block: 6%; }
-  .checks { grid-template-columns: 1fr 1fr; }
-  .checks article:nth-child(3n+2) { transform: none; }
   .footer .section { grid-template-columns: repeat(4, 1fr); }
   .footer .section > div { grid-column: 1/-1; }
 }
 
 @media (max-width: 760px) {
-  .integrations, .checks, .questions { grid-template-columns: 1fr; }
+  .integrations, .questions { grid-template-columns: 1fr; }
   .site h1 { font-size: clamp(36px, 11.8vw, 46px); }
   .site h1 br { display: none; }
   .site h2 { font-size: clamp(32px, 9.75vw, 38px); }
@@ -262,7 +243,6 @@
   .screen { box-shadow: 0 0 0 4px #ffffff65, 0 4px 16px #1d353b18; }
   .section { padding-block: 56px; }
   .heading { margin-bottom: 48px; }
-  .painting .illustration { width: min(80%, 320px); --ui-crdc-pad: 1.25em; }
   .tour > .tabs[data-size] { margin: 8px; width: calc(100% - 16px); }
   .tourBody { gap: 8px; }
   .tourBody > div:first-child { padding: 16px 12px; }

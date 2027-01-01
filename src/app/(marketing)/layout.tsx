@@ -20,13 +20,13 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         <div className={s.section}>
           <div>
             <Brand />
-            <p>Linux workspaces for AI agents.</p>
+            <p>A shorter line from idea to shipped.</p>
           </div>
           <nav aria-label="Products">
             <h3>Products</h3>
             <Link href={sandboxPath}>Sandbox</Link>
             <Link href={reviewPath}>Review</Link>
-            <Link href="/#products">All products</Link>
+            <Link href="/">All products</Link>
             <div className={s.soonGroup}>
               <span>Coming soon</span>
               {upcomingProducts.map(name => <span key={name}>{name}</span>)}
@@ -36,6 +36,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             <h3>Sandbox</h3>
             <Link href={`${sandboxPath}#workflow`}>How it works</Link>
             <Link href={`${sandboxPath}#api`}>REST API</Link>
+            <Link href={`${sandboxPath}#pricing`}>Sandbox pricing</Link>
             <Link href={`${sandboxPath}#faq`}>Sandbox FAQ</Link>
             <a href={MAIL_SANDBOX}>Request access</a>
           </nav>
@@ -43,7 +44,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             <h3>Review</h3>
             <Link href={`${reviewPath}#workflow`}>How it works</Link>
             <Link href="/compare">Compare</Link>
-            <Link href="/pricing">Pricing</Link>
+            <Link href="/pricing">Review pricing</Link>
             <Link href="/security">Security</Link>
             <Link href={`${reviewPath}#faq`}>Review FAQ</Link>
           </nav>
@@ -54,7 +55,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             <a href={MAIL_CONTACT}>Contact us</a>
           </nav>
           <small>
-            © 2026 TeraCode
+            © 2027 TeraCode
             <Link href="/about-us">About</Link>
             <Link href="/privacy-policy">Privacy</Link>
             <Link href="/terms-of-service">Terms</Link>

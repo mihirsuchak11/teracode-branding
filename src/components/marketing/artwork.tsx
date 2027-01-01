@@ -1,13 +1,11 @@
-import { Badge } from "@/components/ui/badge-clean";
-import { Card, CardHeader, CardContent } from "@/components/ui/card-clean";
-import { Activity, ArrowUpRight, CodeXml, FileText, GitPullRequest, PenTool } from "lucide-react";
+import { ArrowUpRight, Cloud, CodeXml, SquareKanban } from "lucide-react";
 import Link from "next/link";
 import { APP_LOGIN } from "@/lib/app";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import s from "./homepage.module.css";
 
-export const productIcons = { Review: GitPullRequest, Design: PenTool, Build: CodeXml, Watch: Activity };
+export const productIcons = { Board: SquareKanban, Builder: CodeXml, Cloud };
 
 export function Brand() {
   return (
@@ -37,24 +35,5 @@ export function Painting({ art, children, priority = false }: { art: string; chi
       <Image src={`/brand/home/${art}.webp`} alt="" fill unoptimized preload={priority} />
       {children}
     </div>
-  );
-}
-
-export function ExportIllustration() {
-  return (
-    <Card className={s.illustration}>
-      <CardHeader icon={<FileText />} title="orders.csv" titleAs="p" />
-      <CardContent>
-        <strong>Exported orders</strong>
-        <dl>
-          {[98, 99, 100].map(order => (
-            <div key={order}>
-              <dt>Order #{order}</dt>
-              <dd>{order === 100 ? <Badge tone="danger" size="md">Missing</Badge> : <Badge size="md">Included</Badge>}</dd>
-            </div>
-          ))}
-        </dl>
-      </CardContent>
-    </Card>
   );
 }

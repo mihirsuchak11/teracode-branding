@@ -1,6 +1,6 @@
 # TeraCode marketing V2
 
-The homepage leads with Sandbox and a fictional Python run. Review remains available at `/products/review`. Design, Build and Watch are coming soon. Product names and descriptions are in `src/content/marketing-products.ts`. The homepage and Sandbox share `public/teracode-sandbox-1200x630.png`. Review and the rest of the site use `public/teracode-og-1200x630.png`. Update the relevant share image when its headline changes.
+The homepage tells the whole story: one line from idea to shipped, with five stops. It never mentions prices. Each product page explains one product and holds its price. The stops, their names and what is coming soon are in `src/content/marketing-products.ts`; `line.tsx` draws them. The homepage shares `public/teracode-line-1200x630.png`, Sandbox `public/teracode-sandbox-1200x630.png`, and Review, Pricing and Compare `public/teracode-og-1200x630.png`. Update the image when its headline changes.
 
 The Review page and `/pricing` share `TeamPricing` and the same layout. Their source for price and billing status is `src/content/pricing.ts`. The default build shows Review with billing closed. Only a build with `NEXT_PUBLIC_BILLING_OPEN=true` offers Team through the app and mentions the free pull requests, on every page that talks about cost.
 
@@ -20,16 +20,16 @@ The Reviews, Projects, Home and Analytics images are TeraCode screens captured i
 
 ## Proof and comparison
 
-The comparison rows, their sources and the date they were read are in `src/content/proof.ts`. Read the sources again before changing a row. The Security page describes how the app works, so check it whenever reviews, storage or GitHub permissions change.
+The comparison rows, their sources and the date they were read are in `src/content/proof.ts`. Read the sources again before changing a row. `reviewPrices` shows our price as zero, which is only true while billing is closed, so the chart leaves the page when billing opens. `sandboxPrices` holds while the pilot is free. Publish a number about ourselves only after we measured it in the released product. The Security page describes how the app works, so check it whenever reviews, storage or GitHub permissions change.
 
 ## Review page
 
-The Products menu and footer use `src/content/marketing-products.ts`. Review opens one page at `/products/review`. Its sample and setup guide are sections with stable IDs `#sample-review` and `#getting-started`. Both sets of old URLs redirect to these anchors. Design, Build and Watch are coming soon. New pages need an entry in `src/app/sitemap.ts`. Pages about retired products redirect to the homepage in `next.config.ts`.
+The Products menu and footer use `src/content/marketing-products.ts`. Review opens one page at `/products/review`. Its sample and setup guide are sections with stable IDs `#sample-review` and `#getting-started`. Both sets of old URLs redirect to these anchors. New pages need an entry in `src/app/sitemap.ts`. Pages about retired products redirect to the homepage in `next.config.ts`.
 
 The checkout is a local illustration of an already completed review. Selecting a revision resets the replay to its final result. To check it, replay checkout, simulate a timeout and retry payment. The original PR should produce two charges, the fixed revision one, and the main branch one throughout. The guide copies only its example PR description.
 
 ## Sandbox pilot
 
-The homepage, Products menu and footer link to `/products/sandbox`. Old `/sandbox` links redirect there. Access requests open an email draft. The dashboard link opens the Sandbox area of the app. The CSV example is fictional. No code runs on the marketing site.
+The homepage, Products menu and footer link to `/products/sandbox`. The pilot is free and its page says so; change `SandboxPricing` before anyone is charged. Old `/sandbox` links redirect there. Access requests open an email draft. The dashboard link opens the Sandbox area of the app. The CSV example is fictional. No code runs on the marketing site.
 
 Check the pilot limits and REST endpoints against `FIRECRACKER.md` and `API.md` in `teracode-sandbox` when the controller changes. Keep Sandbox separate from Review pricing in both copy and structured data.

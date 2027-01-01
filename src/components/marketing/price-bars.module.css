@@ -1,0 +1,21 @@
+.chart { margin: 0; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.chart figcaption { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 18px; }
+.chart figcaption span:first-child { font-size: 19px; font-weight: 500; letter-spacing: -.02em; }
+.chart figcaption span:last-child { color: var(--muted); font-size: 14px; line-height: 26px; white-space: nowrap; }
+.chart li { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr) 84px; gap: 20px; align-items: center; min-height: 64px; border-top: 1px solid var(--line); }
+.name { font-weight: 500; }
+.name small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+.chart strong { font-size: 22px; font-weight: 500; letter-spacing: -.03em; text-align: right; font-variant-numeric: tabular-nums; }
+.track > span { display: block; width: var(--share); min-width: 16px; height: 16px; border-radius: 8px; overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 8px; background: #d5cfc2; }
+.chart [data-ours] i { background: #e8590c; }
+
+/* The bars run out to their price when the chart rises into view */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rise="wait"] > .chart li:not([data-ours]) i, .chart[data-rise="wait"] li:not([data-ours]) i { transform: translateX(-100%); }
+  [data-rise="in"] > .chart i, .chart[data-rise="in"] i { transition: transform 1.3s cubic-bezier(.3, .6, .2, 1) calc(.25s + var(--nth) * 90ms); }
+}
+@media (max-width: 760px) {
+  .chart li { grid-template-columns: 1fr auto; gap: 8px 16px; padding-block: 14px; }
+  .track { grid-row: 2; grid-column: 1 / -1; }
+}

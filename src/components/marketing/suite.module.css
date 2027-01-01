@@ -24,47 +24,6 @@
   flex-wrap: wrap;
   gap: 12px;
 }
-.map {
-  width: min(78%, 496px);
-  aspect-ratio: 5 / 4;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, 37%);
-  grid-template-rows: repeat(2, 30%);
-  place-content: space-between;
-  align-items: center;
-  font-size: clamp(14px, 3.25cqw, 21px);
-}
-.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lines path { fill: none; stroke: white; stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 1px 3px #0f433956); }
-.mark, .map a {
-  background: var(--paper);
-  border-radius: .82em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 .22em #ffffff56, 0 .3em 1.2em #193e3626;
-}
-.mark {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: 20%;
-  aspect-ratio: 1;
-  border-radius: 24%;
-}
-.mark img { width: 56%; height: auto; }
-.map a {
-  position: relative;
-  height: 71%;
-  min-height: 44px;
-  gap: .52em;
-  color: var(--ink);
-  letter-spacing: -.035em;
-  font-weight: 500;
-}
-.map a svg { width: 1.12em; height: 1.12em; stroke-width: 1.75; }
-.map a:hover { background: #fff; box-shadow: 0 0 0 .25em #ffffff98, 0 .4em 1.2em #193e3640; }
 .faq h2 { margin-top: 16px; }
 .faq > div { margin-top: 48px; }
 .contact { padding-top: 0; }
@@ -126,7 +85,6 @@
 .times { display: flex; justify-content: space-between; color: var(--muted); font-size: .85em; }
 @media (max-width: 960px) {
   .hero { grid-template-columns: 48% 52%; }
-  .map { width: 85%; }
   .intro p { font-size: 16px; }
   .suite .sketchCard { width: min(82%, 358px); }
 }
@@ -135,7 +93,6 @@
   .intro { padding-right: 0; }
   .intro p { font-size: 16px; margin-block: 18px 24px; }
   .hero > div:last-child { height: auto; aspect-ratio: 1.12; }
-  .map { width: 84%; font-size: clamp(14px, 4.1cqw, 21px); }
   .closing { grid-template-columns: 1fr; }
   .closing > div:first-child { padding: 20px 10px 0; }
   .closing > div:last-child { min-height: 0; aspect-ratio: 1.32; }
@@ -144,8 +101,6 @@
 @media (max-width: 400px) {
   .actions { gap: 8px; }
   .suite .actions a[data-size] { --px: 11px; --fs: 13px; }
-  .map { grid-template-columns: repeat(2, 40%); }
-  .map a { gap: .32em; }
   .suite .sketchCard { --ui-crdc-pad: 1.15em; }
 }
 @media (max-width: 355px) {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sandboxPath } from "@/content/marketing-products";
+import { reviewPath, sandboxPath } from "@/content/marketing-products";
 
 /**
  * Canonical origin for this site. Feeds `metadataBase` (canonical + OpenGraph
@@ -37,6 +37,12 @@ const sandboxImage = {
   alt: "TeraCode Sandbox. A Python script finds three duplicates in 100 rows and saves 97 rows.",
 };
 
+const homeImage = {
+  ...reviewImage,
+  url: "/teracode-line-1200x630.png",
+  alt: "TeraCode. A shorter line from idea to shipped. Five stops: plan, build, try, check and ship.",
+};
+
 export function buildMetadata({
   title,
   description,
@@ -50,8 +56,8 @@ export function buildMetadata({
   brandSuffix?: boolean;
 }): Metadata {
   const fullTitle = path === "/" || !brandSuffix ? title : `${title} — ${SITE_NAME}`;
-  const isSandbox = path === "/" || path === sandboxPath;
-  const image = isSandbox ? sandboxImage : reviewImage;
+  const isSandbox = path === sandboxPath;
+  const image = path === reviewPath || path === "/pricing" || path === "/compare" ? reviewImage : isSandbox ? sandboxImage : homeImage;
   return {
     title: fullTitle,
     description,

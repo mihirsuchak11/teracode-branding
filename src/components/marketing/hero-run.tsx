@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { GitPullRequest, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge-clean";
 import { Button } from "@/components/ui/button-clean";
 import { Card } from "@/components/ui/card-clean";
+import { useTake } from "./use-take";
 import s from "./home.module.css";
 
 const runs = [
@@ -15,12 +15,12 @@ const runs = [
 
 /** A fictional review that plays once in CSS, so it reads complete without scripting or motion. */
 export function HeroRun() {
-  const [take, setTake] = useState(0);
+  const { ref, take, play } = useTake<HTMLDivElement>();
   return (
     <Card className={s.run} role="group" aria-label="Example review">
-      <div className={s.runTop}>
+      <div className={s.runTop} ref={ref}>
         <span><GitPullRequest aria-hidden />Retry checkout after a timeout</span>
-        <Button variant="ghost" aria-label="Play again" onClick={() => setTake(take + 1)} icon={<RotateCcw />} />
+        <Button variant="ghost" aria-label="Play again" onClick={play} icon={<RotateCcw />} />
       </div>
       <div key={take}>
         <dl>

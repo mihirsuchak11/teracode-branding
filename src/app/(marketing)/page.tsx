@@ -2,8 +2,8 @@ import { Homepage } from "@/components/marketing/homepage";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "TeraCode · A sandbox for AI agents",
-  description: "Give your AI agent a Linux sandbox to run scripts, fork workspaces and compare results through a private REST API. Request access to the pilot.",
+  title: "TeraCode · A shorter line from idea to shipped",
+  description: "TeraCode is building one family of tools for the whole road from idea to shipped. Check pull requests with Review today, and ask for access to Sandbox.",
 });
 
 export default Homepage;

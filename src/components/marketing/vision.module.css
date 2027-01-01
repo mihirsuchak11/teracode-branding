@@ -1,0 +1,49 @@
+.hero { width: var(--width); margin-inline: auto; padding-block: clamp(28px, 5vh, 52px) 64px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.intro h1 { font-size: clamp(44px, 4.6vw, 62px); }
+.intro h1 span { display: block; }
+.intro p { font-size: 18px; line-height: 1.52; max-width: 42ch; margin-bottom: 24px; text-wrap: pretty; }
+.intro > * { animation: enter .8s var(--ease-settle) both; }
+.intro > :nth-child(2) { animation-delay: .1s; }
+.scene > div { padding-block: clamp(28px, 6vw, 88px); }
+.hero .scene { margin-top: clamp(28px, 5vh, 48px); animation: enter 1s var(--ease-settle) .16s both; }
+
+/* The two products that are here */
+.open { --aui-subtle: #e9e5db; }
+.open { display: grid; gap: clamp(56px, 7vw, 96px); }
+.open article { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.open article:nth-child(even) > div:first-child { order: 1; }
+.open article:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.open article > div:last-child { min-height: clamp(420px, 38vw, 520px); }
+.open h3 { margin-top: 18px; font-size: clamp(28px, 2.7vw, 36px); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
+.open h3 span { display: block; color: var(--muted); }
+.open h3 + p { margin-block: 16px 26px; font-size: 17px; line-height: 1.52; max-width: 42ch; text-wrap: pretty; }
+.open article > div:last-child > div:last-child {
+  --aui-surface: #fff;
+  --aui-shadow-card: 0 0 0 6px #ffffff59, 0 10px 30px #14362924;
+  --ui-crdc-pad: 24px;
+  width: min(86%, 440px);
+  gap: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.shipped { width: min(88%, 520px); padding: clamp(32px, 4vw, 52px) 24px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 6px #ffffff59, 0 10px 30px #14362924; text-align: center; }
+.shipped h2 { font-size: clamp(52px, 6vw, 84px); }
+.shipped i { font-style: normal; color: #e8590c; }
+.shipped p { margin-block: 12px 26px; font-size: 18px; }
+.shipped > div { justify-content: center; }
+
+@keyframes enter { from { opacity: 0; translate: 0 22px; } }
+@media (prefers-reduced-motion: reduce) { .intro > *, .hero .scene { animation: none; } }
+
+@media (max-width: 960px) {
+  .intro { grid-template-columns: 1fr; gap: 18px; }
+  .open article, .open article:nth-child(even) { grid-template-columns: 1fr; gap: 32px; }
+  .open article:nth-child(even) > div:first-child { order: 0; }
+  .open article > div:last-child { min-height: 0; padding-block: 40px; }
+}
+@media (max-width: 760px) {
+  .intro p { font-size: 16px; }
+  .open article > div:last-child > div:last-child { width: 90%; --ui-crdc-pad: 18px; font-size: 14px; }
+}

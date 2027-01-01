@@ -1,5 +1,7 @@
 import { APP_SANDBOX, CONTACT_EMAIL, MAIL_SANDBOX } from "@/lib/app";
+import { sandboxPrices, sandboxSources } from "@/content/proof";
 import { Start } from "./artwork";
+import { PriceBars } from "./price-bars";
 import { Questions } from "./questions";
 import guide from "./guide.module.css";
 import home from "./homepage.module.css";
@@ -17,6 +19,7 @@ const questions = [
   ["Where does my code run?", "A Rust controller starts a Firecracker microVM for each sandbox. The Linux image includes Bash, Python and SQLite. Use trusted code and sample data in the pilot. Keep secrets and customer data out."],
   ["Can my code reach the internet?", "No. The guest has no network interface for external connections or public ports. Keep model calls and package downloads outside the sandbox."],
   ["What are the limits?", "Each command can run for up to 15 seconds. A sandbox runs for up to 15 minutes per boot and can stop earlier when idle. Each workspace has a 128 MiB data disk."],
+  ["What does it cost?", "Nothing during the pilot. We’ll tell you the price before we charge anyone, and you can stop before it starts."],
   ["What happens when I stop a sandbox?", "Running processes end. Resume starts a fresh machine with the same files on the pilot host. Fork makes a separate copy of a stopped workspace. Save important results elsewhere and delete each workspace when you’re done."],
 ];
 
@@ -42,6 +45,23 @@ export function SandboxApi() {
         </ul>
       </section>
     </div>
+  );
+}
+
+export function SandboxPricing() {
+  return (
+    <section id="pricing" className={home.section}>
+      <div className={s.head}>
+        <h2>Free in the pilot. <span>Low after it.</span></h2>
+        <p>You pay nothing while Sandbox is in its private pilot. We’ll set the price before it opens to everyone, and we’re aiming well below what an hour costs elsewhere.</p>
+      </div>
+      <PriceBars title="A sandbox with 2 vCPUs and 4 GB" unit="One hour, in use"
+        ours={{ name: "TeraCode Sandbox", detail: "During the private pilot", usd: 0 }} others={sandboxPrices} />
+      <p className={s.note}>
+        Worked out from each company’s public prices, read on 1 January 2027, with the processor busy for the whole hour. Vercel charges less while it waits. The pilot has tighter limits, listed below. Sources:{" "}
+        {sandboxSources.map(([name, url], i) => <span key={url}>{i > 0 && ", "}<a href={url}>{name}</a></span>)}.
+      </p>
+    </section>
   );
 }
 
