@@ -10,7 +10,7 @@ import s from "./home.module.css";
 const runs = [
   ["Before your change", "1 charge", "neutral"],
   ["With your change", "2 charges", "danger"],
-  ["With your change, run again", "2 charges", "danger"],
+  ["Run again", "2 charges", "danger"],
 ] as const;
 
 /** A fictional review that plays once in CSS, so it reads complete without scripting or motion. */
@@ -36,7 +36,7 @@ export function HeroRun() {
         </dl>
         <div className={s.verdict}>
           <strong>Must fix</strong>
-          <p>One customer pays once and gets charged twice. The version before your change doesn’t do that.</p>
+          <p>One payment, two charges. The version before doesn’t do that.</p>
         </div>
       </div>
     </Card>

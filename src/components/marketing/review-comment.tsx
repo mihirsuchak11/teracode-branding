@@ -4,10 +4,11 @@ import { Badge } from "@/components/ui/badge-clean";
 import { Card } from "@/components/ui/card-clean";
 import s from "./home.module.css";
 
-const notes = [
-  ["What changed", "Both results, side by side. Your code before said 1. Your change says 2."],
-  ["Why it happened", "The cause in one sentence, a way to fix it and the line to open."],
-  ["How to check it", "The command that shows the problem, so you can run it yourself."],
+const steps = [
+  ["It reads what you asked for.", "Your pull request says what should happen. Review turns that into things it can try."],
+  ["It runs both versions.", "The same steps, before your change and with it."],
+  ["It runs your change again.", "On a clean copy. A result that doesn’t repeat doesn’t count."],
+  ["A second AI checks the proof.", "It sees the commands and the output, not what the first AI expected. If they disagree, a person decides."],
 ];
 
 /** The order and the words are those of the app's own comment; the pull request is made up. */
@@ -15,10 +16,11 @@ export function ReviewComment() {
   return (
     <div className={s.onGitHub}>
       <div>
-        <h2>Your answer, <span>on the pull request.</span></h2>
+        <h2>If it breaks, <span>we run it again.</span></h2>
         <dl className={s.notes} data-rise-each>
-          {notes.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+          {steps.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
         </dl>
+        <p>What couldn’t be checked is listed, and never counts as a pass.</p>
       </div>
       <Card className={s.comment} role="group" aria-label="Example of a TeraCode comment on GitHub">
         <div className={s.from}>

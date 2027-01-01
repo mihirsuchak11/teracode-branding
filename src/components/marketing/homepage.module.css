@@ -36,7 +36,7 @@
 .site summary::-webkit-details-marker { display: none; }
 .site :is(h1, h2, h3, h4, p) { margin: 0; font-weight: 400; }
 .site p, .site :is(h1, h2) span { color: var(--muted); }
-.site :is(h1, h2), .tour h3, .integrations h3 {
+.site :is(h1, h2) {
   font: 500 clamp(38px, 3.5vw, 46px)/1.1 var(--aui-font);
   letter-spacing: -.05em;
   text-wrap: balance;
@@ -125,61 +125,17 @@
 .section { padding-block: 96px; }
 .heading { margin-bottom: 64px; }
 .heading > span { margin-bottom: 14px; }
-.controls, .integrations, .questions {
+.questions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-.tourBody {
-  display: grid;
-  grid-template-columns: 32% 1fr;
-  align-items: center;
-  background: var(--paper);
-  border-radius: 16px;
-  padding: 12px;
-  gap: 48px;
-}
-.tour { border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
-.tour > .tabs[data-size] {
-  --aui-surface: #fff;
-  --ui-segc-h: 48px;
-  --ui-segc-fs: 15px;
-  --ui-segc-icon: 18px;
-  margin: 12px 32px;
-  width: calc(100% - 64px);
-}
 .site :is(button, input):focus-visible { outline: 2px solid var(--aui-focus); outline-offset: 3px; }
 .site :is(a, button, input, summary) { scroll-margin-top: 90px; }
-.tourBody[hidden] { display: none; }
-.tourBody > div:first-child { padding: 24px 0 24px 28px; }
-.tour h3 { font-size: 32px; line-height: 1.15; margin-bottom: 32px; }
-.point { display: grid; grid-template-columns: 20px 1fr; gap: 4px 12px; margin-bottom: 24px; }
-.point svg { margin-top: 3px; }
-.point h4 { font-size: 18px; }
-.point p { grid-column: 2; }
-.tour .painting { align-self: stretch; min-height: 490px; border-radius: 10px; }
 .screen { width: 88%; height: auto; }
 .band, .footer { background: var(--panel); }
 :is(.band, .section[id="integrations"]) .heading { text-align: center; }
-.controls { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.controls article, .integrations article {
-  --ui-crdc-pad: 24px;
-  font-size: 16px;
-  line-height: 1.45;
-  gap: 0;
-}
-.controls article h3 { margin-top: 38px; }
-.integrations { gap: 16px; }
-.integrations article { --ui-crdc-pad: 32px; }
-.integrations article:nth-child(2) {
-  background: linear-gradient(110deg, var(--panel) 27%, #f4f2ecd9 64%, #f4f2ec30), url(/brand/home/green.webp) center/cover;
-}
-.integrations h3 { font-size: 40px; line-height: 1.15; }
-.integrations ul { margin: 32px 0 48px; display: grid; gap: 12px; }
-.integrations li { display: flex; align-items: center; gap: 8px; }
-.integrations article > :last-child { margin-top: auto; }
-.integrations .cta { width: 100%; }
 .questions { grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 96px; }
 .questions details { border-radius: 10px; background: var(--panel); interpolate-size: allow-keywords; }
 .questions details::details-content { height: 0; overflow: clip; }
@@ -199,8 +155,6 @@
 
 @media (max-width: 1160px) {
   .site h1 { font-size: clamp(42px, 4.8vw, 54px); }
-  .tourBody { grid-template-columns: 38% 1fr; gap: 28px; }
-  .integrations article { --ui-crdc-pad: 24px; }
 }
 
 @media (max-width: 960px) {
@@ -224,18 +178,12 @@
   .catalog { position: static; box-shadow: none; padding: 6px; width: auto; max-height: none; overflow: visible; margin-bottom: 8px; }
   .actions { justify-content: space-between; margin-top: 14px; }
   .section { padding-block: 72px; }
-  .integrations h3 { font-size: 32px; }
-  .controls { grid-template-columns: 1fr 1fr; }
-  .integrations article { --ui-crdc-pad: 20px; }
-  .tourBody { grid-template-columns: 1fr; }
-  .tourBody > div:first-child { padding: 20px; }
-  .tour .painting { min-height: 0; padding-block: 6%; }
   .footer .section { grid-template-columns: repeat(4, 1fr); }
   .footer .section > div { grid-column: 1/-1; }
 }
 
 @media (max-width: 760px) {
-  .integrations, .questions { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
   .site h1 { font-size: clamp(36px, 11.8vw, 46px); }
   .site h1 br { display: none; }
   .site h2 { font-size: clamp(32px, 9.75vw, 38px); }
@@ -243,25 +191,12 @@
   .screen { box-shadow: 0 0 0 4px #ffffff65, 0 4px 16px #1d353b18; }
   .section { padding-block: 56px; }
   .heading { margin-bottom: 48px; }
-  .tour > .tabs[data-size] { margin: 8px; width: calc(100% - 16px); }
-  .tourBody { gap: 8px; }
-  .tourBody > div:first-child { padding: 16px 12px; }
-  .point { margin-bottom: 20px; }
-  .controls article, .integrations article { --ui-crdc-pad: 24px; }
   .questions { margin-top: 0; }
   .questions summary { font-size: 16px; padding: 20px; }
   .questions p { padding: 0 20px 20px; }
   .footer .section { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
 }
 @media (max-width: 520px) {
-  .controls { grid-template-columns: 1fr; }
-  .tour > .tabs[data-size] {
-    --ui-segc-px: 1px;
-    --ui-segc-fs: clamp(11px, 3.45vw, 14px);
-    margin-inline: 2px;
-    width: calc(100% - 4px);
-  }
-  .tour :global(.ui-segc__icon) { display: none; }
 }
 
 .pricing {
@@ -272,6 +207,7 @@
 }
 .planIntro, .included { padding-left: clamp(0px, 4vw, 64px); }
 .planIntro { align-self: end; }
+.pricing[data-short] .planIntro { grid-row: 1 / 3; align-self: center; }
 .site .planIntro :is(h1, h2) { font-size: clamp(32px, 3.55vw, 46px); }
 .planIntro .heading { margin-bottom: 22px; }
 .planIntro > p { font-size: 18px; max-width: 380px; text-wrap: balance; }

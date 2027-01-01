@@ -4,17 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { reviewPath, sandboxPath, upcomingProducts } from "@/content/marketing-products";
 import { Badge } from "@/components/ui/badge-clean";
-import Image from "next/image";
 import { APP_LOGIN, APP_SANDBOX, MAIL_SANDBOX } from "@/lib/app";
 import { Button } from "@/components/ui/button-clean";
-import { SegmentedControl } from "@/components/ui/segmented-control-clean";
 
 import { useRef, useState } from "react";
-import {
-  ChevronDown, Menu, X, Check, ArrowRight,
-  GitPullRequest, Terminal, Folder, MessageCircle, ChartColumn,
-} from "lucide-react";
-import { Brand, Painting, Start, productIcons } from "./artwork";
+import { ArrowRight, ChevronDown, GitPullRequest, Menu, Terminal, X } from "lucide-react";
+import { Brand, Start, productIcons } from "./artwork";
 import s from "./homepage.module.css";
 
 export function Header() {
@@ -75,7 +70,7 @@ export function Header() {
                 <Link href={`${path}#workflow`}>How it works</Link>
                 <Link href={`${path}#api`}>REST API</Link>
                 <Link href={`${path}#pricing`}>Pricing</Link>
-                <Link href={`${path}#faq`}>FAQ</Link>
+                <Link href={`${path}#limits`}>Limits</Link>
               </>
             ) : path === reviewPath ? (
               <>
@@ -103,99 +98,5 @@ export function Header() {
         </nav>
       </div>
     </header>
-  );
-}
-
-const views = [
-  {
-    value: "reviews", label: "Reviews", icon: <GitPullRequest size={18} />, art: "mist",
-    title: "See which pull requests need you.",
-    points: [
-      ["Start with blockers", "See which changes need a fix before they can merge."],
-      ["Read the result", "Open a review to see what ran and what the tests found."],
-      ["Check the revision", "Spot reviews that are out of date after a new push."],
-    ],
-  },
-  {
-    value: "projects", label: "Projects", icon: <Folder size={18} />, art: "field",
-    title: "Keep related repositories together.",
-    points: [
-      ["Group your code", "Put the web app and its API in one project."],
-      ["Share setup notes", "Tell TeraCode how to start services your tests need."],
-      ["Find past results", "Browse recordings, screenshots and output by project."],
-    ],
-  },
-  {
-    value: "home", label: "Chat", icon: <MessageCircle size={18} />, art: "pastel",
-    title: "Ask a question about your code.",
-    points: [
-      ["Choose a project", "Give TeraCode the context for your question."],
-      ["Ask about a review", "Find out which steps triggered a bug."],
-      ["Plan the fix", "Talk through a change before you make it."],
-    ],
-  },
-  {
-    value: "analytics", label: "Analytics", icon: <ChartColumn size={18} />, art: "blooms",
-    title: "See what happens after review.",
-    points: [
-      ["Track coverage", "See how many merged pull requests had a review."],
-      ["Follow findings", "Compare issues your team fixed with those they dismissed."],
-      ["Look for patterns", "Filter by project and time period to see what changed."],
-    ],
-  },
-];
-
-const tabs = views.map(({ value, label, icon }) => ({
-  value, label, icon, controls: `tour-${value}`,
-}));
-
-export function ProductTour() {
-  const [selection, select] = useState(views[0].value);
-  const [visible, show] = useState(views[0].value);
-  const panels = useRef<HTMLDivElement>(null);
-  const latest = useRef(selection);
-
-  async function choose(value: string) {
-    latest.current = value;
-    select(value);
-    // A direct link to #workflow can put the controls on screen before preloading finishes.
-    const images = panels.current?.querySelectorAll<HTMLImageElement>(`[data-view="${value}"] img`);
-    const pending = Array.from(images ?? []).filter(image => !image.complete);
-    if (pending.length) await Promise.allSettled(pending.map(image => image.decode()));
-    if (latest.current === value) show(value);
-  }
-
-  return (
-    <div className={s.tour} ref={panels}>
-      <SegmentedControl
-        kind="tabs"
-        options={tabs}
-        className={s.tabs}
-        value={selection}
-        onChange={choose}
-        aria-label="Explore TeraCode"
-        variant="tray"
-        fullWidth
-        size="lg"
-      />
-      {views.map(view => (
-        <div key={view.value} id={`tour-${view.value}`} role="tabpanel" aria-label={view.label} data-view={view.value} className={s.tourBody} data-swap hidden={visible !== view.value}>
-          <div>
-            <h3>{view.title}</h3>
-            {view.points.map(([name, text]) => (
-              <div className={s.point} key={name}>
-                <Check size={20} />
-                <h4>{name}</h4><p>{text}</p>
-              </div>
-            ))}
-            <Start />
-          </div>
-          <Painting art={view.art} priority>
-            <Image className={s.screen} src={`/brand/home/${view.value}.webp`} alt={`Sample workspace in ${view.label}`}
-              width={1440} height={960} decoding="sync" unoptimized preload />
-          </Painting>
-        </div>
-      ))}
-    </div>
   );
 }

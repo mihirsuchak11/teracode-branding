@@ -32,7 +32,7 @@ export default function ContactPage() {
         <p>{description}</p>
         <div className={guide.actions}>
           <Start href={MAIL_CONTACT}>Email us</Start>
-          <GuideLink href={`${sandboxPath}#faq`} secondary>Sandbox FAQ</GuideLink>
+          <GuideLink href={`${sandboxPath}#limits`} secondary>Pilot limits</GuideLink>
         </div>
       </div>
       <Painting art="daisies" priority>

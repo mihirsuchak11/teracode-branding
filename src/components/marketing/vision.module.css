@@ -17,6 +17,9 @@
 .open article > div:last-child { min-height: clamp(420px, 38vw, 520px); }
 .open h3 { margin-top: 18px; font-size: clamp(28px, 2.7vw, 36px); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .open h3 span { display: block; color: var(--muted); }
+.open h2 + p { margin-top: 20px; }
+.open h2 ~ p { font-size: 18px; line-height: 1.52; max-width: 42ch; text-wrap: pretty; }
+.open h2 + p + p { margin-top: 14px; }
 .open h3 + p { margin-block: 16px 26px; font-size: 17px; line-height: 1.52; max-width: 42ch; text-wrap: pretty; }
 .open article > div:last-child > div:last-child {
   --aui-surface: #fff;
@@ -29,7 +32,8 @@
 }
 
 .shipped { width: min(88%, 520px); padding: clamp(32px, 4vw, 52px) 24px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 6px #ffffff59, 0 10px 30px #14362924; text-align: center; }
-.shipped h2 { font-size: clamp(52px, 6vw, 84px); }
+.shipped h2 { font-size: clamp(44px, 5vw, 68px); }
+.shipped[data-long] h2 { font-size: clamp(32px, 3.6vw, 48px); }
 .shipped i { font-style: normal; color: #e8590c; }
 .shipped p { margin-block: 12px 26px; font-size: 18px; }
 .shipped > div { justify-content: center; }

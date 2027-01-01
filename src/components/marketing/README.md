@@ -1,6 +1,6 @@
 # TeraCode marketing V2
 
-The homepage tells the whole story: one line from idea to shipped, with five stops. It never mentions prices. Each product page explains one product and holds its price. The stops, their names and what is coming soon are in `src/content/marketing-products.ts`; `line.tsx` draws them. The homepage shares `public/teracode-line-1200x630.png`, Sandbox `public/teracode-sandbox-1200x630.png`, and Review, Pricing and Compare `public/teracode-og-1200x630.png`. Update the image when its headline changes.
+The homepage says what TeraCode is for and shows one change moving from idea to shipped. It never mentions prices. Each product page explains one product and holds its price. Write short and plain: one idea a section, no train words such as stop or line. The five steps, their names and what is coming soon are in `src/content/marketing-products.ts`; `line.tsx` draws them. The homepage shares `public/teracode-line-1200x630.png`, Sandbox `public/teracode-sandbox-1200x630.png`, and Review, Pricing and Compare `public/teracode-og-1200x630.png`. Update the image when its headline changes.
 
 The Review page and `/pricing` share `TeamPricing` and the same layout. Their source for price and billing status is `src/content/pricing.ts`. The default build shows Review with billing closed. Only a build with `NEXT_PUBLIC_BILLING_OPEN=true` offers Team through the app and mentions the free pull requests, on every page that talks about cost.
 
@@ -16,7 +16,7 @@ The header renders Button, which provides the Clean button styles for the sign-i
 
 The floral backgrounds in `public/brand/home` are our own. `scripts/paint-flowers.py` paints them from seeds and colours and reads no picture, so nobody else’s rights apply. It needs Python with `numpy` and `opencv-python-headless`: run `python scripts/paint-flowers.py <folder> [name...]`, then save the PNG files as WebP.
 
-The Reviews, Projects, Home and Analytics images are TeraCode screens captured in a seeded verify-web workspace with example names and pull requests. The payment and export examples are fictional. Keep them separate from live review data and customer results.
+The Reviews image is a TeraCode screen captured in a seeded verify-web workspace with example names and pull requests. The payment and export examples are fictional. Keep them separate from live review data and customer results.
 
 ## Proof and comparison
 
@@ -24,9 +24,9 @@ The comparison rows, their sources and the date they were read are in `src/conte
 
 ## Review page
 
-The Products menu and footer use `src/content/marketing-products.ts`. Review opens one page at `/products/review`. Its sample and setup guide are sections with stable IDs `#sample-review` and `#getting-started`. Both sets of old URLs redirect to these anchors. New pages need an entry in `src/app/sitemap.ts`. Pages about retired products redirect to the homepage in `next.config.ts`.
+The Products menu and footer use `src/content/marketing-products.ts`. Review opens one page at `/products/review`. Its sample and its short start section have stable IDs `#sample-review` and `#getting-started`. Both sets of old URLs redirect to these anchors. New pages need an entry in `src/app/sitemap.ts`. Pages about retired products redirect to the homepage in `next.config.ts`.
 
-The checkout is a local illustration of an already completed review. Selecting a revision resets the replay to its final result. To check it, replay checkout, simulate a timeout and retry payment. The original PR should produce two charges, the fixed revision one, and the main branch one throughout. The guide copies only its example PR description.
+The checkout is a local illustration of an already completed review. Selecting a revision resets the replay to its final result. To check it, replay checkout, simulate a timeout and retry payment. The original PR should produce two charges, the fixed revision one, and the main branch one throughout. The start section copies only its example PR description.
 
 ## Sandbox pilot
 

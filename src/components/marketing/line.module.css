@@ -25,11 +25,8 @@
 .map [data-soon] :is(.verb, .name) { color: var(--muted); }
 .map .trip { position: absolute; inset: 48px 0 auto; height: 0; pointer-events: none; translate: 100% 0; }
 .map .dot { margin: -8px 0 0 -8px; }
-.key { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-.key li { display: flex; align-items: center; gap: 8px; }
-.key i { width: 24px; border-top: 2px solid var(--ink); }
-.key [data-kind="soon"] { border-top: 2px dashed var(--dash); }
-.key [data-kind="dot"] { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--dot); }
+.key { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.key i { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
 
 /* Sits right under the 76px header */
 .bar { position: sticky; top: calc(76px + env(safe-area-inset-top)); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }

@@ -23,10 +23,10 @@ export function Journey() {
   const { ref, take, play } = useTake<HTMLDivElement>();
   return (
     <div className={s.journey} ref={ref}>
-      <Road name="Today, a change waits at every stop" slow take={take}>
+      <Road name="Today" slow take={take}>
         <Button variant="ghost" aria-label="Play again" onClick={play} icon={<RotateCcw />} />
       </Road>
-      <Road name="We want it to keep moving" take={take} />
+      <Road name="The goal" take={take} />
     </div>
   );
 }

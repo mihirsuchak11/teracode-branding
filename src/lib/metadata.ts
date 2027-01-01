@@ -27,20 +27,20 @@ const reviewImage = {
   url: "/teracode-og-1200x630.png",
   width: 1200,
   height: 630,
-  alt: "TeraCode. Proof, before you merge. A sample review shows one charge before a change and two charges with it.",
+  alt: "TeraCode Review. A code review that runs your code. A sample review shows one charge before a change and two charges with it.",
   type: "image/png",
 } as const;
 
 const sandboxImage = {
   ...reviewImage,
   url: "/teracode-sandbox-1200x630.png",
-  alt: "TeraCode Sandbox. A Python script finds three duplicates in 100 rows and saves 97 rows.",
+  alt: "TeraCode Sandbox. A small Linux computer for your AI agent. One script imports 99 of 100 orders, the fix imports all 100.",
 };
 
 const homeImage = {
   ...reviewImage,
   url: "/teracode-line-1200x630.png",
-  alt: "TeraCode. A shorter line from idea to shipped. Five stops: plan, build, try, check and ship.",
+  alt: "TeraCode. Software, minus the waiting. Five steps: plan, build, try, check and ship.",
 };
 
 export function buildMetadata({

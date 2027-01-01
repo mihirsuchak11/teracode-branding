@@ -6,11 +6,11 @@ export const rivals = ["TeraCode Review", "Greptile", "CodeRabbit", "Devin Revie
 
 /** Every rival cell comes from the pages in `sources`. “Not stated” means they don't say. */
 export const comparison: [string, ...string[]][] = [
-  ["Runs your code", "Yes, as part of the review", "With TREX, for extra credits", "With Verify, a separate test", "Not stated"],
+  ["Runs your code", "Yes, in every review", "With TREX, for extra credits", "With Verify, a separate test", "Not stated"],
   ["Compares with the version before", "Yes", "Not stated", "Not stated", "Not stated"],
   ["Repeats a result before reporting it", "Yes, on a clean copy", "Not stated", "Not stated", "Not stated"],
   ["What you see", "Output from both versions, and recordings", "Logs, screenshots and video", "Screenshots and recordings", "Comments on the change"],
-  ["Time for a review", "2 to 3 minutes for a small change, 10 to 20 for a large one", "5 to 7 minutes", "4.5 minutes from the command line", "3.6 minutes"],
+  ["Time for a review", "2 to 3 minutes for a small change, 10 to 20 for a large one, in our own tests", "5 to 7 minutes", "4.5 minutes from the command line", "3.6 minutes"],
   ["Price", "$20 a seat a month, plus your AI provider", "From $1 a credit. TREX uses 3", "From $1 a review. Verify is extra", "Free trial, then credits"],
 ];
 

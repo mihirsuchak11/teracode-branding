@@ -9,7 +9,7 @@ import guide from "@/components/marketing/guide.module.css";
 import s from "@/components/marketing/company.module.css";
 import v from "@/components/marketing/vision.module.css";
 
-const description = "TeraCode is building one family of tools for the whole road from idea to shipped.";
+const description = "TeraCode makes tools that keep your work moving, from idea to shipped.";
 
 export const metadata = buildMetadata({
   title: "About TeraCode",
@@ -31,7 +31,7 @@ export default function AboutPage() {
         <div className={guide.intro}>
           <Badge size="md">About</Badge>
           <h1>Less waiting, <span>for everyone who makes software.</span></h1>
-          <p>{description} Sandbox and Review are the first two.</p>
+          <p>{description} Review and Sandbox are the first two.</p>
           <div className={guide.actions}>
             <GuideLink href={sandboxPath}>See Sandbox</GuideLink>
             <GuideLink href={reviewPath} secondary>See Review</GuideLink>

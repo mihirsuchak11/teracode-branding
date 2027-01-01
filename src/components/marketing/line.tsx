@@ -12,7 +12,7 @@ const soon = (stop: (typeof stops)[number]) => !("href" in stop) || undefined;
 export function LineMap() {
   return (
     <div className={s.sheet}>
-      <nav className={s.map} aria-label="The line from idea to shipped">
+      <nav className={s.map} aria-label="From idea to shipped">
         <span className={s.end}>Idea</span>
         <div className={s.track}>
           <ol>
@@ -31,11 +31,7 @@ export function LineMap() {
         </div>
         <span className={s.end}>Shipped</span>
       </nav>
-      <ul className={s.key}>
-        <li><i data-kind="here" aria-hidden />Solid is here today</li>
-        <li><i data-kind="soon" aria-hidden />Dashed is coming soon</li>
-        <li><i data-kind="dot" aria-hidden />The dot is your change</li>
-      </ul>
+      <p className={s.key}><i aria-hidden />The dot is your change.</p>
     </div>
   );
 }
@@ -43,7 +39,7 @@ export function LineMap() {
 /** The same line under the header. Its dot crosses as the page is read. */
 export function LineBar() {
   return (
-    <nav className={s.bar} aria-label="The line, in short">
+    <nav className={s.bar} aria-label="From idea to shipped, in short">
       <div className={s.track}>
         <ol>
           {stops.map(stop => (

@@ -26,7 +26,7 @@
 }
 .faq h2 { margin-top: 16px; }
 .faq > div { margin-top: 48px; }
-.contact { padding-top: 0; }
+.contact { padding-top: clamp(40px, 6vw, 96px); }
 .closing {
   display: grid;
   grid-template-columns: 1fr 50%;

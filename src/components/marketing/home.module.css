@@ -8,7 +8,7 @@
 .intro > h1 { margin-top: 18px; }
 .intro > .terms { font-size: 14px; color: var(--muted); margin-top: 18px; }
 .art { display: grid; animation: enter 1s var(--ease-settle) .12s both; }
-.art .run, .steps .stepCard { --aui-surface: #fff; --aui-shadow-card: 0 0 0 6px #ffffff59, 0 10px 30px #14362924; }
+.art .run { --aui-surface: #fff; --aui-shadow-card: 0 0 0 6px #ffffff59, 0 10px 30px #14362924; }
 .art .run { width: min(86%, 440px); --ui-crdc-pad: 24px; gap: 0; font-size: 15px; line-height: 1.45; }
 .runTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-weight: 500; }
 .runTop > span { display: flex; align-items: center; gap: 8px; }
@@ -23,12 +23,6 @@
 .verdict strong { font-weight: 500; }
 .verdict p { margin-top: 4px; color: var(--ink); }
 
-/* Four facts */
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
-.facts > div { border-top: 1px solid #d5cfc2; padding-top: 20px; }
-.facts dt { font-size: clamp(56px, 6vw, 80px); line-height: 1; letter-spacing: -.06em; font-weight: 500; }
-.facts dd { margin-top: 16px; color: var(--muted); text-wrap: pretty; }
-.facts dd strong { display: block; color: var(--ink); font-weight: 500; font-size: 19px; letter-spacing: -.02em; margin-bottom: 4px; }
 .head { max-width: 760px; margin-bottom: 56px; }
 .head h2 span, .start h2 span { display: block; }
 .head p { margin-top: 18px; font-size: 18px; line-height: 1.52; max-width: 54ch; text-wrap: pretty; }
@@ -40,6 +34,7 @@
 .notes > div { border-top: 1px solid #d5cfc2; padding-block: 18px; }
 .notes dt { font-weight: 500; font-size: 19px; letter-spacing: -.02em; }
 .notes dd { margin-top: 4px; color: var(--muted); max-width: 42ch; text-wrap: pretty; }
+.onGitHub .notes + p { border-top: 1px solid #d5cfc2; padding-top: 18px; max-width: 42ch; text-wrap: pretty; }
 .onGitHub .comment { --aui-surface: #fff; --ui-crdc-pad: 28px; gap: 14px; font-size: 16px; line-height: 1.5; min-width: 0; }
 .from { display: flex; justify-content: space-between; align-items: center; }
 .from > span:first-child { display: flex; align-items: center; gap: 10px; }
@@ -63,33 +58,7 @@
 .comment details[open] summary svg { transform: rotate(90deg); }
 .comment details pre { padding: 10px 14px; }
 
-/* The four steps beside a picture that follows them */
-.steps { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 96px); }
-.steps li { min-height: 48vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .4s ease; }
-.steps li h3 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.14; letter-spacing: -.04em; }
-.steps li p { font-size: 17px; line-height: 1.52; max-width: 40ch; margin-top: 14px; text-wrap: pretty; }
-.steps li[data-active="false"] { opacity: .34; }
-.stage { position: sticky; top: 108px; height: min(640px, 100vh - 144px); }
-.stage > div { height: 100%; }
-.stage .stepCard { grid-area: 1 / 1; transition: opacity .35s ease, transform .55s var(--ease-settle); }
-.stage [data-place="past"] { opacity: 0; transform: translateY(-32px) scale(.98); }
-.stage [data-place="next"] { opacity: 0; transform: translateY(32px) scale(.98); }
-.stage [data-place="now"] { transition-delay: .08s; }
-.inline { display: none; }
-.steps .stepCard { width: min(82%, 420px); --ui-crdc-pad: 26px; gap: 16px; font-size: 16px; line-height: 1.45; }
-.steps .cardName { margin: 0; font-size: 14px; }
-.stepCard blockquote { font-size: 22px; line-height: 1.3; letter-spacing: -.025em; text-wrap: pretty; }
-.stepCard ul li { min-height: 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); color: var(--muted); }
-.stepCard li span:first-child { display: flex; align-items: center; gap: 8px; color: var(--ink); }
-.stepCard li svg { width: 17px; height: 17px; flex: none; }
-.stepCard [data-good] { color: var(--aui-success); }
-.stepCard svg[data-bad] { color: var(--aui-danger); }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pair div { padding: 16px; border-radius: 8px; background: var(--panel); }
-.pair [data-bad] { background: var(--aui-danger-soft); color: var(--aui-danger); }
-.pair dt { font-size: 14px; }
-.pair dd { font-size: 24px; font-weight: 500; letter-spacing: -.04em; white-space: nowrap; }
-
+/* Under a chart or a table */
 p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; text-wrap: pretty; }
 .note a { text-decoration: underline; text-underline-offset: 3px; }
 .note a:hover { color: var(--ink); }
@@ -120,9 +89,11 @@ p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; 
 .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(32px, 6vw, 96px); }
 .answers h3 { font-size: 23px; letter-spacing: -.035em; line-height: 1.24; }
 .answers p { margin-top: 10px; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
-.access li { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 6px 40px; padding-block: 20px; border-top: 1px solid #d5cfc2; }
-.access strong { font-weight: 500; }
-.access span { color: var(--muted); }
+.promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 96px); }
+.promises li { border-top: 1px solid #d5cfc2; padding-block: 24px 36px; font-size: 21px; line-height: 1.35; letter-spacing: -.03em; text-wrap: pretty; }
+.access > * { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 6px 40px; padding-block: 20px; border-top: 1px solid #d5cfc2; }
+.access :is(strong, dt) { font-weight: 500; }
+.access :is(span, dd) { color: var(--muted); }
 .glance > div { padding-block: 13px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
 .glance > div:first-child { border-top: 0; padding-top: 0; }
 .glance > div:last-child { padding-bottom: 0; }
@@ -133,7 +104,6 @@ p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; 
 
 /* Start */
 .start { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-.start .price { margin-block: 18px 28px; font-size: 18px; line-height: 1.52; max-width: 38ch; text-wrap: pretty; }
 .start ol { counter-reset: start; }
 .start li { counter-increment: start; display: grid; grid-template-columns: 56px 1fr; gap: 0 12px; padding-block: 26px; border-top: 1px solid var(--line); }
 .start li::before { content: counter(start); grid-row: 1 / 3; font-size: 40px; line-height: 1; letter-spacing: -.05em; color: var(--muted); }
@@ -155,18 +125,11 @@ p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; 
 }
 @media (prefers-reduced-motion: reduce) {
   .intro > *, .art { animation: none; }
-  .steps li, .stage .stepCard, .comment summary svg { transition: none; }
+  .comment summary svg { transition: none; }
 }
 
 @media (max-width: 960px) {
-  .facts { grid-template-columns: 1fr 1fr; }
-  .steps, .onGitHub { grid-template-columns: 1fr; }
-  .stage { display: none; }
-  .steps li { min-height: 0; }
-  .steps li[data-active] { opacity: 1; }
-  .steps > ol { display: grid; gap: 56px; }
-  .inline { display: block; margin-top: 22px; }
-  .inline > div { padding-block: 28px; min-height: 200px; }
+  .onGitHub { grid-template-columns: 1fr; }
   .start { grid-template-columns: 1fr; gap: 32px; }
   .choices article { grid-template-columns: 1fr 1fr; }
   .choices h3 { grid-column: 1 / -1; }
@@ -184,24 +147,21 @@ p.note { margin-top: 24px; font-size: 15px; line-height: 1.55; max-width: 78ch; 
 }
 @media (max-width: 760px) {
   .head { margin-bottom: 36px; }
-  .head p, .start .price { font-size: 16px; }
+  .head p { font-size: 16px; }
   .art { aspect-ratio: auto !important; }
   .art > div { padding-block: 40px; }
   .art .run { --ui-crdc-pad: 18px; width: 90%; }
-  .answers, .choices article { grid-template-columns: 1fr; }
+  .answers, .promises, .choices article { grid-template-columns: 1fr; }
   .answers { gap: 32px; }
+  .promises li { font-size: 19px; padding-block: 18px 22px; }
   .answers p, .top p { font-size: 16px; }
-  .access li { grid-template-columns: 1fr; }
-  .onGitHub .comment { --ui-crdc-pad: 20px; }
-  /* The comment itself says it, and the full comparison is one tap away. */
-  .onGitHub .notes, .compare[data-brief] tbody tr:is(:nth-child(4), :nth-child(6)) { display: none; }
-  .steps .stepCard { width: 88%; --ui-crdc-pad: 20px; }
-  .stepCard blockquote { font-size: 19px; }
-  .steps li p { font-size: 16px; }
+  .access > * { grid-template-columns: 1fr; }
+  .onGitHub .notes + p { border-top: 1px solid #d5cfc2; padding-top: 18px; max-width: 42ch; text-wrap: pretty; }
+.onGitHub .comment { --ui-crdc-pad: 20px; }
+  /* The full comparison is one tap away. */
+  .compare[data-brief] tbody tr:is(:nth-child(4), :nth-child(6)) { display: none; }
 }
 @media (max-width: 420px) {
-  .facts { gap: 32px 18px; }
-  .facts dd strong { font-size: 17px; }
   .art .run { font-size: 14px; }
   .start li { grid-template-columns: 36px 1fr; }
 }

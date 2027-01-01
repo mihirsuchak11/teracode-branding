@@ -1,9 +1,8 @@
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card-clean";
 import { Badge } from "@/components/ui/badge-clean";
 import { Start } from "./artwork";
-import Link from "next/link";
 import { Check, Users } from "lucide-react";
-import { aiUsage, billingMessage, billingOpen, seatPrice } from "@/content/pricing";
+import { billingMessage, billingOpen, seatPrice } from "@/content/pricing";
 import { APP_BILLING, APP_LOGIN } from "@/lib/app";
 import { SeatPicker } from "./SeatPicker";
 import s from "./homepage.module.css";
@@ -32,20 +31,20 @@ const included = [
 export function TeamPricing({ standalone = false }: { standalone?: boolean }) {
   const Title = standalone ? "h1" : "h2";
   return (
-    <section id="pricing" className={`${s.section} ${s.pricing}`} aria-labelledby="pricing-title">
+    <section id="pricing" className={`${s.section} ${s.pricing}`} data-short={!standalone || undefined} aria-labelledby="pricing-title">
       <div className={s.planIntro}>
         <div className={s.heading}>
           <Badge size="md">Pricing</Badge>
-          <Title id="pricing-title">TeraCode Review<br /> <span>for your team.</span></Title>
+          <Title id="pricing-title">One price <span>per seat.</span></Title>
         </div>
-        <p>Proof on every pull request, at one price per seat.</p>
+        <p>Bring your own AI key and pay that provider directly for what the reviews use.</p>
       </div>
       <div className={s.planArt}>
         <Card className={s.plan}>
           <CardHeader icon={<Users />} title="Team" />
           <CardContent>
             <p className={s.rate}><strong>{seatPrice}</strong> per seat per month</p>
-            <p><strong>Bring your own AI key.</strong>{" "}{aiUsage}</p>
+            <p>Plus what your AI provider charges you.</p>
             <SeatPicker />
           </CardContent>
           <CardFooter>
@@ -56,13 +55,14 @@ export function TeamPricing({ standalone = false }: { standalone?: boolean }) {
           </CardFooter>
         </Card>
       </div>
-      <div className={s.included}>
-        <h3>What’s included</h3>
-        <ul>
-          {included.map(item => <li key={item}><Check aria-hidden size={18} />{item}</li>)}
-        </ul>
-        {!standalone && <Link href="/pricing">View pricing details</Link>}
-      </div>
+      {standalone && (
+        <div className={s.included}>
+          <h3>What’s included</h3>
+          <ul>
+            {included.map(item => <li key={item}><Check aria-hidden size={18} />{item}</li>)}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

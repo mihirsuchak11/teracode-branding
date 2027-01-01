@@ -10,7 +10,7 @@ import s from "./home.module.css";
 const runs = [
   ["original.py", "99 of 100 orders", "neutral"],
   ["fix.py", "100 of 100 orders", "success"],
-  ["Your starting files", "Unchanged", "neutral"],
+  ["Your files", "Unchanged", "neutral"],
 ] as const;
 
 /** A fictional comparison in a sandbox. It plays in CSS, so it reads complete without scripting or motion. */
@@ -19,7 +19,7 @@ export function SandboxRun() {
   return (
     <Card className={s.run} role="group" aria-label="Example sandbox run">
       <div className={s.runTop} ref={ref}>
-        <span><Terminal aria-hidden />Two scripts, the same file</span>
+        <span><Terminal aria-hidden />Two scripts, one file</span>
         <Button variant="ghost" aria-label="Play again" onClick={play} icon={<RotateCcw />} />
       </div>
       <div key={take}>
@@ -36,7 +36,7 @@ export function SandboxRun() {
         </dl>
         <div className={s.verdict} data-good>
           <strong>Keep fix.py</strong>
-          <p>Both scripts finished without an error. Only one imported every order.</p>
+          <p>Both finished. Only one imported every order.</p>
         </div>
       </div>
     </Card>

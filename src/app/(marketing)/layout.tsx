@@ -20,7 +20,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         <div className={s.section}>
           <div>
             <Brand />
-            <p>A shorter line from idea to shipped.</p>
+            <p>Tools that take the waiting out of making software.</p>
           </div>
           <nav aria-label="Products">
             <h3>Products</h3>
@@ -37,7 +37,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             <Link href={`${sandboxPath}#workflow`}>How it works</Link>
             <Link href={`${sandboxPath}#api`}>REST API</Link>
             <Link href={`${sandboxPath}#pricing`}>Sandbox pricing</Link>
-            <Link href={`${sandboxPath}#faq`}>Sandbox FAQ</Link>
+            <Link href={`${sandboxPath}#limits`}>Pilot limits</Link>
             <a href={MAIL_SANDBOX}>Request access</a>
           </nav>
           <nav aria-label="Review">
