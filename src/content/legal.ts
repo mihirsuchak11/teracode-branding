@@ -14,7 +14,7 @@ export interface LegalDoc {
 export const privacyPolicy: LegalDoc = {
   title: "Privacy Policy",
   updatedLabel: "Last updated:",
-  updated: "Dec 31, 2026",
+  updated: "Jan 2, 2027",
   sections: [
     {
       heading: "Overview",
@@ -29,7 +29,7 @@ export const privacyPolicy: LegalDoc = {
         "Repository content. To review a pull request, we receive its events from GitHub and copy the code of the pull request, and of the branch it will merge into, into temporary sandboxes. There we install the project’s packages, start the app, and run its tests and other commands, so that we can compare the two versions. We also receive the diff, the title, author and commits, the comments, and the results of GitHub checks.",
         "Credentials you supply. Model provider API keys (such as Anthropic, OpenAI, Google or OpenRouter) are stored encrypted at rest and used only to call that provider from the host process. The key does not enter the sandbox. If you save test values or a test account for a project, we store them encrypted and give them to the sandbox while your code runs. Do not save production secrets there.",
         "Review artifacts. We store review runs, agent findings, comments posted, check outcomes, and what became of each finding (resolved, deleted, or left open) so the dashboard can show a journal and a keep-rate. We also store what the commands printed, and screenshots and recordings of the browser steps when a review makes them.",
-        "Usage information. We record that a review ran, which agents ran, token counts or cost the provider reported, and similar operational events. We collect ordinary device information such as browser type and IP address on the dashboard.",
+        "Usage information. We record that a review ran, which agents ran, token counts or cost the provider reported, and similar operational events. We collect ordinary device information such as browser type and IP address on the dashboard. Once Google Analytics is enabled in the app at app.teracode.ai, it will record the pages you view. The page details it receives are sanitized: each page's route pattern in place of its address, with no query string, repository name, pull request title or id, and no user id or email address. Like other analytics tools, it also receives technical details of the visit, such as browser type and IP address.",
       ],
     },
     {
@@ -41,7 +41,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "Data Sharing",
       body: [
-        "We do not sell your data. Prompts and code excerpts needed for a review are sent to the model provider whose key you supplied, and are subject to that provider's terms. We may share information with infrastructure providers who host the dashboard, database, and sandboxes, under confidentiality obligations, or when required by law. GitHub receives the comments and checks the Service posts because that is the product.",
+        "We do not sell your data. Once enabled, Google Analytics, operated by Google LLC, will receive the app usage data described under Information We Collect. Prompts and code excerpts needed for a review are sent to the model provider whose key you supplied, and are subject to that provider's terms. We may share information with infrastructure providers who host the dashboard, database, and sandboxes, under confidentiality obligations, or when required by law. GitHub receives the comments and checks the Service posts because that is the product.",
       ],
     },
     {
@@ -72,6 +72,7 @@ export const privacyPolicy: LegalDoc = {
       heading: "Cookies",
       body: [
         "We use cookies and similar technologies to keep you logged in to the dashboard, remember the active organization, and understand how the Service is used. You can control cookies through your browser settings.",
+        "We are adding Google Analytics to the TeraCode app at app.teracode.ai. Once enabled, it loads only in the production app. Where your location is in the European Union, the European Economic Area, the United Kingdom or Switzerland, or cannot be determined, it loads only after you allow it, either with Allow on a consent banner or by turning Usage analytics on in Settings, Preferences. We remember your choice for 12 months. Where your location is known to be elsewhere, we count your visit when you arrive, unless you have turned Usage analytics off. You can turn Usage analytics on or off in Settings, Preferences at any time, and turning it off removes its _ga cookies. Advertising storage is always off.",
       ],
     },
     {
