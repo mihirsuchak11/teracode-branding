@@ -72,7 +72,7 @@ export const privacyPolicy: LegalDoc = {
       heading: "Cookies",
       body: [
         "We use cookies and similar technologies to keep you logged in to the dashboard, remember the active organization, and understand how the Service is used. You can control cookies through your browser settings.",
-        "We are adding Google Analytics to the TeraCode app at app.teracode.ai. Once enabled, it loads only in the production app. Where your location is in the European Union, the European Economic Area, the United Kingdom or Switzerland, or cannot be determined, it loads only after you click Allow on a consent banner, and we remember your choice for 12 months. Where your location is known to be elsewhere, we count your visit when you arrive, unless you have turned Usage analytics off. You can turn Usage analytics on or off in Settings, Preferences at any time, and turning it off removes its _ga cookies. Advertising storage is always off.",
+        "We are adding Google Analytics to the TeraCode app at app.teracode.ai. Once enabled, it loads only in the production app. Where your location is in the European Union, the European Economic Area, the United Kingdom or Switzerland, or cannot be determined, it loads only after you allow it, either with Allow on a consent banner or by turning Usage analytics on in Settings, Preferences. We remember your choice for 12 months. Where your location is known to be elsewhere, we count your visit when you arrive, unless you have turned Usage analytics off. You can turn Usage analytics on or off in Settings, Preferences at any time, and turning it off removes its _ga cookies. Advertising storage is always off.",
       ],
     },
     {
